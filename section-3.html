@@ -1,1 +1,462 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chapter 3 | Geometric Image Transformations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+        <h1>03. Geometric Image Transformations</h1>
+
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="requirements.html">作業要求</a>
+            <a href="github-guide.html">GitHub 教學</a>
+            <a href="resources.html">資源庫</a>
+            <a href="contributions.html">分工紀錄</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 1. Chapter Information -->
+        <section>
+            <h2>1. Chapter Information</h2>
+
+            <p><strong>Topic:</strong> Multimedia Transformation and Processing</p>
+
+            <p><strong>Page Owner:</strong> Student 3</p>
+
+            <p><strong>Name:</strong> 姜羽芯 YU-HSIN, CHIANG</p>
+
+            <p><strong>Student ID:</strong> 1140352</p>
+        </section>
+
+        <!-- 2. Core Concepts -->
+        <section>
+            <h2>2. Core Concepts</h2>
+
+            <h3>Introduction</h3>
+
+            <p>
+                Geometric image transformations modify the spatial
+                coordinates of pixels to change the position,
+                orientation, size, or shape of an image.
+                They are widely used in computer vision,
+                image registration, document correction,
+                and multimedia processing.
+            </p>
+
+            <h3>Learning Objectives</h3>
+
+            <ul>
+                <li>Understand common geometric transformations.</li>
+                <li>Distinguish affine and perspective transformations.</li>
+                <li>Explain coordinate mapping and resampling.</li>
+                <li>Understand the relationship between geometric transformations and interpolation.</li>
+            </ul>
+
+            <h3>2.1 Translation</h3>
+
+            <p>
+                Translation moves an image horizontally or vertically
+                without changing its shape or orientation.
+            </p>
+
+            <p>Coordinate mapping:</p>
+
+            <ul>
+                <li>x' = x + tx</li>
+                <li>y' = y + ty</li>
+            </ul>
+
+            <p>
+                Here, tx and ty represent horizontal
+                and vertical displacement.
+            </p>
+
+            <h3>2.2 Rotation</h3>
+
+            <p>
+                Rotation changes the orientation of an image
+                around a selected center.
+            </p>
+
+            <p>
+                For rotation around the origin in Cartesian coordinates:
+            </p>
+
+            <ul>
+                <li>x' = x cos(theta) - y sin(theta)</li>
+                <li>y' = x sin(theta) + y cos(theta)</li>
+            </ul>
+
+            <p>
+                Rotation preserves distances and angles,
+                although digital resampling may affect image quality.
+            </p>
+
+            <h3>2.3 Scaling</h3>
+
+            <p>Scaling changes the size of an image.</p>
+
+            <ul>
+                <li>x' = sx × x</li>
+                <li>y' = sy × y</li>
+            </ul>
+
+            <p>
+                Equal scaling factors preserve the aspect ratio,
+                while unequal factors stretch or compress the image.
+            </p>
+
+            <h3>2.4 Affine Transformation</h3>
+
+            <p>
+                An affine transformation combines linear operations
+                and translation using a 2 × 3 transformation matrix.
+            </p>
+
+            <p>
+                It can represent translation, rotation,
+                scaling, and shearing.
+            </p>
+
+            <p>
+                Straight lines and parallel relationships are preserved,
+                but angles and lengths may change.
+            </p>
+
+            <h3>2.5 Perspective Transformation</h3>
+
+            <p>
+                A perspective transformation uses a 3 × 3 homography
+                matrix to represent projective changes between image planes.
+            </p>
+
+            <p>
+                It preserves straight lines but does not necessarily
+                preserve parallel lines.
+            </p>
+
+            <p>
+                A common application is correcting a document
+                photographed from an oblique angle.
+            </p>
+
+            <p><strong>Sources:</strong> [1], [2], [3], [5].</p>
+
+            <h3>2.6 Coordinate Mapping and Resampling</h3>
+
+            <h4>Forward Mapping</h4>
+
+            <p>
+                Forward mapping calculates the destination coordinates
+                of each source pixel. Rounding and discrete pixel
+                positions may produce gaps or overlapping pixels.
+            </p>
+
+            <h4>Inverse Mapping</h4>
+
+            <p>
+                Inverse mapping determines the corresponding source
+                coordinates for each destination pixel.
+            </p>
+
+            <p>
+                This approach avoids the sampling gaps commonly
+                associated with forward mapping.
+            </p>
+
+            <h4>Resampling</h4>
+
+            <p>
+                Mapped coordinates may fall between existing pixels.
+                Interpolation estimates pixel values at these
+                non-integer positions.
+            </p>
+
+            <p>
+                Common methods include nearest-neighbor,
+                bilinear, and bicubic interpolation.
+            </p>
+
+            <p><strong>Sources:</strong> [1], [3], [4].</p>
+
+        </section>
+
+        <!-- 3. Student-Created Concept Diagram -->
+        <section>
+            <h2>3. Coordinate Transformation Diagram</h2>
+
+            <p>
+                The following diagram illustrates how geometric
+                transformations change the position, orientation,
+                size, and shape of an original image.
+                The dashed outlines represent the original image,
+                while the green shapes represent the transformed results.
+            </p>
+
+            <figure>
+                <img
+                    src="images/geometric-transformations/coordinate-transformation.png"
+                    alt="Geometric Image Transformations"
+                    style="max-width:100%;height:auto;">
+
+                <figcaption>
+                    Figure 1. Coordinate transformation examples
+                    illustrating translation, rotation, scaling,
+                    affine transformation, and perspective transformation.
+                </figcaption>
+            </figure>
+
+            <p>
+                <em>
+                    Source: Original diagram created by Student 3
+                    using Microsoft PowerPoint.
+                </em>
+            </p>
+        </section>
+
+        <!-- 4. Comparison -->
+        <section>
+            <h2>4. Comparison of Geometric Transformations</h2>
+
+            <p>To be completed in Week 3.</p>
+        </section>
+
+        <!-- 5. Practical Applications -->
+        <section>
+            <h2>5. Practical Applications</h2>
+
+            <p>To be completed in Week 3.</p>
+        </section>
+
+        <!-- 6. Annotated References -->
+        <section>
+            <h2>6. Annotated References</h2>
+
+            <h3>[1] Computer Vision: Algorithms and Applications</h3>
+
+            <ul>
+                <li><strong>Author:</strong> Richard Szeliski</li>
+
+                <li>
+                    <strong>Type:</strong>
+                    Academic textbook, 2nd edition, 2022
+                </li>
+
+                <li>
+                    <strong>URL:</strong>
+                    <a href="https://szeliski.org/Book/">
+                        Official book website
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Concept supported:</strong>
+                    Geometric transformations, coordinate systems,
+                    and image alignment.
+                </li>
+
+                <li>
+                    <strong>Why read it:</strong>
+                    Provides the mathematical foundations needed
+                    to understand geometric image transformations.
+                </li>
+            </ul>
+
+            <h3>[2] Geometric Transformations of Images</h3>
+
+            <ul>
+                <li><strong>Organization:</strong> OpenCV</li>
+
+                <li>
+                    <strong>Type:</strong>
+                    Official technical tutorial, OpenCV 4.x
+                </li>
+
+                <li>
+                    <strong>URL:</strong>
+                    <a href="https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html">
+                        OpenCV Tutorial
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Concept supported:</strong>
+                    Translation, rotation, scaling, affine transformation,
+                    and perspective transformation.
+                </li>
+
+                <li>
+                    <strong>Why read it:</strong>
+                    Provides practical explanations and visual examples
+                    of common transformation operations.
+                </li>
+            </ul>
+
+            <h3>[3] Geometric Image Transformations</h3>
+
+            <ul>
+                <li><strong>Organization:</strong> OpenCV</li>
+
+                <li>
+                    <strong>Type:</strong>
+                    Official API documentation, OpenCV 4.x
+                </li>
+
+                <li>
+                    <strong>URL:</strong>
+                    <a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">
+                        OpenCV Technical Documentation
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Concept supported:</strong>
+                    Inverse mapping, interpolation, remapping,
+                    and image warping.
+                </li>
+
+                <li>
+                    <strong>Why read it:</strong>
+                    Explains how geometric transformations are
+                    implemented in an established image-processing library.
+                </li>
+            </ul>
+
+            <h3>[4] skimage.transform</h3>
+
+            <ul>
+                <li><strong>Organization:</strong> scikit-image</li>
+
+                <li>
+                    <strong>Type:</strong>
+                    Official software documentation
+                </li>
+
+                <li>
+                    <strong>URL:</strong>
+                    <a href="https://scikit-image.org/docs/stable/api/skimage.transform.html">
+                        scikit-image Documentation
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Concept supported:</strong>
+                    Transformation models, coordinate mapping,
+                    and image resampling.
+                </li>
+
+                <li>
+                    <strong>Why read it:</strong>
+                    Helps learners understand different transformation
+                    models and their practical implementations.
+                </li>
+            </ul>
+
+            <h3>[5] Basic Concepts of the Homography Explained with Code</h3>
+
+            <ul>
+                <li><strong>Organization:</strong> OpenCV</li>
+
+                <li>
+                    <strong>Type:</strong>
+                    Official technical tutorial, OpenCV 4.x
+                </li>
+
+                <li>
+                    <strong>URL:</strong>
+                    <a href="https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html">
+                        OpenCV Homography Tutorial
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Concept supported:</strong>
+                    Homography, perspective transformation,
+                    and image alignment.
+                </li>
+
+                <li>
+                    <strong>Why read it:</strong>
+                    Demonstrates how projective transformations relate
+                    to practical computer vision applications.
+                </li>
+            </ul>
+        </section>
+
+        <!-- 7. Connections to Other Chapters -->
+        <section>
+            <h2>7. Connections to Other Chapters</h2>
+
+            <h3>Image Resizing and Interpolation</h3>
+
+            <p>
+                Geometric transformations often produce non-integer
+                source coordinates. Interpolation determines the
+                corresponding output pixel values.
+            </p>
+
+            <p>
+                <a href="section-2.html">
+                    Learn more about Image Resizing and Interpolation
+                </a>
+            </p>
+
+            <h3>Efficient Multimedia Processing</h3>
+
+            <p>
+                Transformation calculations, interpolation complexity,
+                and memory access affect image-processing performance.
+            </p>
+
+            <p>
+                <a href="section-6.html">
+                    Learn more about Efficient Multimedia Processing
+                </a>
+            </p>
+        </section>
+
+        <!-- 8. Learning Reflection -->
+        <section>
+            <h2>8. Learning Reflection</h2>
+
+            <p>To be completed in Week 3.</p>
+        </section>
+
+        <!-- 9. AI and Source Use -->
+        <section>
+            <h2>9. AI and Source Use</h2>
+
+            <p>
+                ChatGPT was used to assist with content organization,
+                technical explanations, English drafting,
+                and diagram planning.
+            </p>
+
+            <p>
+                Technical claims and references will be reviewed
+                against the original sources before final submission.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        Multimedia Transformation and Processing |
+        Geometric Image Transformations
+    </footer>
+
+</body>
+
+</html>
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 3 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 3 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
