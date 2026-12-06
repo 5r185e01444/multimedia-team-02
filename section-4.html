@@ -164,16 +164,58 @@
 
         <section>
 
-            <h2>延伸閱讀：至少五項附註資源</h2>
-
-            <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
-
+           <h2>延伸閱讀：至少五項附註資源</h2>
             <ol>
-                <li><strong>The JPEG Still Picture Compression Standard</strong>｜Gregory K. Wallace｜Peer-reviewed journal article (<em>Communications of the ACM</em>, Vol. 34, No. 4, pp. 30–44), 1991｜<a href="https://doi.org/10.1145/103085.103089" target="_blank" rel="noopener">https://doi.org/10.1145/103085.103089</a>｜Supports 2D 8×8 DCT energy compaction, DC/AC coefficient layout, and perceptual quantization｜Written by the chair of the ISO JPEG committee, this classic paper clearly illustrates how pixel blocks map to frequency coefficients and explains why DCT outperforms DFT for natural image coding.</li>
-                <li><strong>The JPEG 2000 Still Image Compression Standard</strong>｜Athanassios Skodras, Charilaos Christopoulos, &amp; Touradj Ebrahimi｜Peer-reviewed journal article (<em>IEEE Signal Processing Magazine</em>, Vol. 18, No. 5, pp. 36–58), 2001｜<a href="https://doi.org/10.1109/79.952804" target="_blank" rel="noopener">https://doi.org/10.1109/79.952804</a>｜Supports multi-level DWT subband decomposition, progressive transmission, and DCT vs. DWT architectural trade-offs｜Provides a direct visual and rate-distortion comparison between DCT-based JPEG and DWT-based JPEG 2000, explaining how wavelets eliminate blocking artifacts at low bitrates.</li>
-                <li><strong>A Theory for Multiresolution Signal Decomposition: The Wavelet Representation</strong>｜Stéphane G. Mallat｜Peer-reviewed journal article (<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, Vol. 11, No. 7, pp. 674–693), 1989｜<a href="https://doi.org/10.1109/34.192463" target="_blank" rel="noopener">https://doi.org/10.1109/34.192463</a>｜Supports Multiresolution Analysis (MRA) and Quadrature Mirror Filter (QMF) banks used to compute the 2D DWT｜Establishes the classic pyramid algorithm that makes discrete wavelet decomposition computationally practical for digital images.</li>
-                <li><strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong>｜James W. Cooley &amp; John W. Tukey｜Peer-reviewed journal article (<em>Mathematics of Computation</em>, Vol. 19, No. 90, pp. 297–301), 1965｜<a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1" target="_blank" rel="noopener">https://doi.org/10.1090/S0025-5718-1965-0178586-1</a>｜Supports DFT symmetry exploitation and the <em>O(N log N)</em> Fast Fourier Transform (FFT) algorithm｜Demonstrates how factorizing the DFT reduces computational complexity from <em>O(N²)</em> to <em>O(N log N)</em>, enabling real-time spectral filtering on digital hardware.</li>
-                <li><strong>Fourier Transforms (<code>scipy.fft</code>) — SciPy Tutorial</strong>｜The SciPy Community｜Official technical documentation and tutorial, 2024–2026｜<a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html" target="_blank" rel="noopener">https://docs.scipy.org/doc/scipy/tutorial/fft.html</a>｜Supports mathematical definitions of 1D/2D DFT, FFT, and DCT (Types I–IV), transform invertibility, and coefficient truncation｜Pairs formal mathematical definitions with concise Python examples, including a visual experiment showing how keeping only the first 20 DCT coefficients accurately reconstructs an entire signal.</li>
+                <li>
+                    <strong>The JPEG Still Picture Compression Standard</strong>
+                    <ul>
+                        <li><strong>Author:</strong> Gregory K. Wallace</li>
+                        <li><strong>Type &amp; Year:</strong> Peer-reviewed journal article (<em>Communications of the ACM</em>, Vol. 34, No. 4, pp. 30–44), 1991</li>
+                        <li><strong>DOI / URL:</strong> <a href="https://doi.org/10.1145/103085.103089" target="_blank" rel="noopener">https://doi.org/10.1145/103085.103089</a></li>
+                        <li><strong>Concept Supported:</strong> 2D 8×8 DCT energy compaction, DC/AC coefficient layout, and perceptual quantization.</li>
+                        <li><strong>Why Open It:</strong> Written by the chair of the ISO JPEG committee, this classic paper clearly illustrates how pixel blocks map to frequency coefficients and explains why DCT outperforms DFT for natural image coding.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>The JPEG 2000 Still Image Compression Standard</strong>
+                    <ul>
+                        <li><strong>Authors:</strong> Athanassios Skodras, Charilaos Christopoulos, &amp; Touradj Ebrahimi</li>
+                        <li><strong>Type &amp; Year:</strong> Peer-reviewed journal article (<em>IEEE Signal Processing Magazine</em>, Vol. 18, No. 5, pp. 36–58), 2001</li>
+                        <li><strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/79.952804" target="_blank" rel="noopener">https://doi.org/10.1109/79.952804</a></li>
+                        <li><strong>Concept Supported:</strong> Multi-level DWT subband decomposition, progressive transmission, and DCT vs. DWT architectural trade-offs.</li>
+                        <li><strong>Why Open It:</strong> Provides a direct visual and rate-distortion comparison between DCT-based JPEG and DWT-based JPEG 2000, explaining how wavelets eliminate blocking artifacts at low bitrates.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>A Theory for Multiresolution Signal Decomposition: The Wavelet Representation</strong>
+                    <ul>
+                        <li><strong>Author:</strong> Stéphane G. Mallat</li>
+                        <li><strong>Type &amp; Year:</strong> Peer-reviewed journal article (<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, Vol. 11, No. 7, pp. 674–693), 1989</li>
+                        <li><strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/34.192463" target="_blank" rel="noopener">https://doi.org/10.1109/34.192463</a></li>
+                        <li><strong>Concept Supported:</strong> Multiresolution Analysis (MRA) and Quadrature Mirror Filter (QMF) banks used to compute the 2D DWT.</li>
+                        <li><strong>Why Open It:</strong> Establishes the classic pyramid algorithm that makes discrete wavelet decomposition computationally practical for digital images.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong>
+                    <ul>
+                        <li><strong>Authors:</strong> James W. Cooley &amp; John W. Tukey</li>
+                        <li><strong>Type &amp; Year:</strong> Peer-reviewed journal article (<em>Mathematics of Computation</em>, Vol. 19, No. 90, pp. 297–301), 1965</li>
+                        <li><strong>DOI / URL:</strong> <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1" target="_blank" rel="noopener">https://doi.org/10.1090/S0025-5718-1965-0178586-1</a></li>
+                        <li><strong>Concept Supported:</strong> DFT symmetry exploitation and the <em>O(N log N)</em> Fast Fourier Transform (FFT) algorithm.</li>
+                        <li><strong>Why Open It:</strong> Demonstrates how factorizing the DFT reduces computational complexity from <em>O(N²)</em> to <em>O(N log N)</em>, enabling real-time spectral filtering on digital hardware.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Fourier Transforms (<code>scipy.fft</code>) — SciPy Tutorial</strong>
+                    <ul>
+                        <li><strong>Organization:</strong> The SciPy Community</li>
+                        <li><strong>Type &amp; Year:</strong> Official technical documentation and tutorial, 2024–2026</li>
+                        <li><strong>DOI / URL:</strong> <a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html" target="_blank" rel="noopener">https://docs.scipy.org/doc/scipy/tutorial/fft.html</a></li>
+                        <li><strong>Concept Supported:</strong> Mathematical definitions of 1D/2D DFT, FFT, and DCT (Types I–IV), transform invertibility, and coefficient truncation.</li>
+                        <li><strong>Why Open It:</strong> Pairs formal mathematical definitions with concise Python examples, including a visual experiment showing how keeping only the first 20 DCT coefficients accurately reconstructs an entire signal.</li>
+                    </ul>
+                </li>
             </ol>
 
         </section>
