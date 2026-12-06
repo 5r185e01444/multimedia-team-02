@@ -109,7 +109,7 @@
                Student ID：s1140364</p>
 
             <h2>Original Explanation</h2>
-            <p>Raw digital images are stored in the <strong>spatial domain</strong>, which simply records how bright each pixel is at every $(x, y)$ position. Because neighboring pixels in photos—such as a clear sky or a plain wall—often have almost identical values, storing raw pixels wastes space through heavy <strong>spatial redundancy</strong>. <strong>Frequency-domain transformations</strong> convert pixel grids into waves of different speeds: smooth areas with slow brightness changes become <strong>low-frequency components</strong> (main shapes and backgrounds), while sharp edges, fine textures, and noise become <strong>high-frequency components</strong>.</p>
+            <p>Raw digital images are stored in the <strong>spatial domain</strong>, which simply records how bright each pixel is at every (x, y) position. Because neighboring pixels in photos—such as a clear sky or a plain wall—often have almost identical values, storing raw pixels wastes space through heavy <strong>spatial redundancy</strong>. <strong>Frequency-domain transformations</strong> convert pixel grids into waves of different speeds: smooth areas with slow brightness changes become <strong>low-frequency components</strong> (main shapes and backgrounds), while sharp edges, fine textures, and noise become <strong>high-frequency components</strong>.</p>
             <ul>
                 <li><strong>Discrete Fourier Transform (DFT):</strong> Breaks an image into sine and cosine waves, outputting both wave strength (<strong>magnitude</strong>) and alignment (<strong>phase</strong>). Since filtering in the frequency domain only takes simple multiplication, DFT is useful for audio spectrum analysis and removing repeating scan-line noise. However, it relies on complex numbers and assumes the image wraps around periodically at its borders, creating fake edge jumps that make it inefficient for photo compression.</li>
                 <li><strong>Discrete Cosine Transform (DCT):</strong> Uses only real cosine waves and mirrors the image smoothly at its borders so there are no sudden jumps. This gives the DCT strong <strong>energy compaction</strong>, packing most of a block's visual information into a few top-left low-frequency numbers (<strong>DC</strong> and low <strong>AC coefficients</strong>). It powers <strong>JPEG</strong> and <strong>H.264</strong>, though splitting images into separate 8×8 blocks can leave grid-like <strong>blocking artifacts</strong> when compressed too heavily.</li>
@@ -219,33 +219,5 @@
                 <li><strong>The JPEG 2000 Still Image Compression Standard</strong> — Athanassios Skodras, Charilaos Christopoulos, &amp; Touradj Ebrahimi (Journal paper, <em>IEEE Signal Processing Magazine</em>, 18(5), 36–58, 2001). <a href="https://doi.org/10.1109/79.952804" target="_blank" rel="noopener">https://doi.org/10.1109/79.952804</a>. Covers multi-level DWT subbands, progressive transmission, and DCT vs. DWT trade-offs. Useful for seeing direct visual and bitrate comparisons explaining why wavelets avoid blocking artifacts.</li>
                 <li><strong>A Theory for Multiresolution Signal Decomposition: The Wavelet Representation</strong> — Stéphane G. Mallat (Journal paper, <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, 11(7), 674–693, 1989). <a href="https://doi.org/10.1109/34.192463" target="_blank" rel="noopener">https://doi.org/10.1109/34.192463</a>. Covers Multiresolution Analysis (MRA) and filter-bank DWT computation. Helpful if you want to understand the pyramid filter algorithm behind 2D discrete wavelet decomposition.</li>
                 <li><strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong> — James W. Cooley &amp; John W. Tukey (Journal paper, <em>Mathematics of Computation</em>, 19(90), 297–301, 1965). <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1" target="_blank" rel="noopener">https://doi.org/10.1090/S0025-5718-1965-0178586-1</a>. Covers DFT symmetry and the <em>O(N log N)</em> Fast Fourier Transform (FFT). A foundational paper showing how matrix factorization cuts DFT computation from <em>O(N²)</em> down to <em>O(N log N)</em>.</li>
-                <li><strong>Fourier Transforms (<code>scipy.fft</code>) — SciPy Tutorial</strong> — The SciPy Community (Official technical documentation &amp; tutorial, 2024–2026). <a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html" target="_blank" rel="noopener">https://docs.scipy.org/doc/scipy/tutorial/fft.html</a>. Covers 1D/2D DFT, FFT, and DCT definitions, invertibility, and coefficient truncation. Great for hands-on learners because it includes short Python examples showing how keeping just the first 20 DCT coefficients reconstructs a full signal.</li>
-            </ol>
-
         </section>
-
-        <section>
-
-            <h2>與其他章節的關係</h2>
-
-            <ul>
-                <li><a href="section-1.html">Section 1 (Digital Multimedia Representation)</a>: Section 1's spatial sampling rate sets the <strong>Nyquist frequency</strong>; if image details exceed this limit before sampling, transforming the image with DFT or DCT causes high frequencies to fold back as <strong>aliasing</strong>.</li>
-                <li><a href="section-5.html">Section 5 (Color-Space Transformations)</a>: Compression pipelines convert RGB to <strong>YCbCr</strong> in Section 5 and subsample chroma channels first before passing each plane into this section's <strong>DCT</strong>.</li>
-                <li><a href="section-6.html">Section 6 (Efficient Multimedia Processing)</a>: Computing a 2D DFT directly takes <em>O(N⁴)</em> operations, so Section 6's optimization methods apply <strong>transform separability</strong>, <em>O(N log N)</em> <strong>FFT</strong> butterflies, and 8×8 block parallelization on CPUs and GPUs.</li>
-            </ul>
-
-            <h2>學習反思</h2>
-            <p>Working on this section helped me see why frequency transforms are so central to image processing: instead of treating every pixel equally, projecting data onto cosine or wavelet bases separates main visual shapes from fine high-frequency noise. At first, I assumed running a DCT or DWT automatically shrinks file size, which is a common misconception. In fact, all three transforms are lossless and invertible, outputting the exact same number of coefficients as input pixels—actual file reduction only happens afterward when quantization zeros out small high-frequency values and entropy coding packs the rest. I also verified in Wallace (1991, <em>Communications of the ACM</em>, pp. 33–34, DOI: <code>10.1145/103085.103089</code>) that the 2D 8×8 DCT is separable, meaning it can be computed as sequential 1D row and column transforms to save multiplications.</p>
-
-            <h2>AI and Source Use</h2>
-            <p>I used Gemini to help organize the comparison across DFT, DCT, and DWT, polish my English phrasing, and generate the SVG diagram markup. All technical explanations, ISO standards (ISO/IEC 10918-1 and 15444-1), and reference DOIs were checked by 鄧昀珍 (s1140364) directly against the cited papers and SciPy documentation.</p>
-
-        </section>
-
-    </main>
-
-    <footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
-
-</body>
-
-</html>
+                <li><strong>Fourier Transforms (<code>scipy.fft</code>) — SciPy Tutorial</strong> — The SciPy Community (Official technical documentation &amp; tutorial, 2024–2026). <a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html" target="_blank" rel="noopener">
