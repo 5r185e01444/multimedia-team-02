@@ -30,36 +30,134 @@
         <section>
 
             <h2>Section Topics and Responsible Persons</h2>
-            <p>Section Topics：Frequency-Domain Transformations｜Name：鄧昀珍TENG YUN-CHEN　｜Student ID：s1140364</p>
+            <p>Section Topics：Frequency-Domain Transformations<br>
+               Name：鄧昀珍 TENG YUN-CHEN<br>
+               Student ID：s1140364</p>
 
             <h2>Original Explanation</h2>
-            <p>2. Original ExplanationCore Principle: Spatial Domain vs. Frequency DomainThe Problem with Raw Pixels (Spatial Domain): Normally, a computer stores an image by recording how bright every single pixel is at each spot on the screen. Because nearby pixels—such as a clear blue sky or a white wall—usually have nearly identical colors, this creates heavy spatial redundancy that wastes storage space.Changing Perspective (Frequency Domain): Frequency-domain transformations measure how fast brightness changes from one area to the next instead of listing individual pixel values. Smooth regions with gradual transitions become low-frequency components (which form the main shape and background), while sudden jumps in brightness become high-frequency components (which represent sharp edges, fine textures like hair, and random noise). Separating these components makes it easy to keep vital structures and trim away details human eyes barely notice.1. Discrete Fourier Transform (DFT) — Full-Picture Spectrum ScannerTechnical Principle: Breaks the entire image down into combinations of smooth sine and cosine waves, outputting both wave strength (magnitude) and wave position (phase).Best Scenarios: Because filtering out specific waves in the frequency domain only requires simple multiplication, the DFT is ideal for analyzing audio frequencies, building equalizers, and removing repeating patterns like scan-line noise from scanned photos.Main Limitation: Uses complex numbers and assumes the image repeats endlessly at its edges, creating fake sharp jumps where borders meet—making it poorly suited for compressing everyday photos.2. Discrete Cosine Transform (DCT) — JPEG's Compression EngineTechnical Principle: Drops complex numbers, uses purely real cosine waves, and mirrors the image smoothly at its boundaries so there are no sudden border jumps.Key Concept (Energy Compaction): Without fake edge spikes, the DCT packs almost all of an image block's visual information into a few low-frequency numbers in the top-left corner (the DC and low AC coefficients), leaving most remaining numbers close to zero.Best Scenarios & Trade-off: Fast and space-saving, making it the backbone of JPEG photos and H.264 videos. However, because it chops images into separate $8\times8$ squares, compressing a JPEG too heavily causes visible grid-like blocking artifacts where square borders stop matching up.3. Discrete Wavelet Transform (DWT) — Space-Frequency Zoom LensTechnical Principle: Replaces endless waves with short, stretchable wavelets and a pair of high-pass and low-pass filters, splitting the entire image into multiple detail layers—from a blurry overview down to sharp directional edges (LL, LH, HL, and HH subbands).Key Concept (Joint Localization): Unlike DFT and DCT waves, which stretch across the whole block and only tell you what frequencies exist, the DWT captures both frequency and spatial location at the same time without cutting the image into $8\times8$ squares.Best Scenarios: Completely avoids grid-like blocking artifacts and allows websites to load a blurry preview first before sharpening details, making it ideal for JPEG 2000, satellite maps, and medical MRI or CT scans.</p>Student ID：s1140364
+            <ul>
+                <li>
+                    <strong>Core Principle: Spatial Domain vs. Frequency Domain</strong>
+                    <ul>
+                        <li><strong>The Problem with Raw Pixels (Spatial Domain):</strong> Normally, a computer stores an image by recording how bright every single pixel is at each spot on the screen. Because nearby pixels—such as a clear blue sky or a white wall—usually have nearly identical colors, this creates heavy <strong>spatial redundancy</strong> that wastes storage space.</li>
+                        <li><strong>Changing Perspective (Frequency Domain):</strong> Frequency-domain transformations measure <em>how fast brightness changes</em> from one area to the next instead of listing individual pixel values. Smooth regions with gradual transitions become <strong>low-frequency components</strong> (forming the main shape and background), while sudden jumps in brightness become <strong>high-frequency components</strong> (representing sharp edges, fine textures like hair, and random noise). Separating these components makes it easy to keep vital structures and trim away details human eyes barely notice.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>1. Discrete Fourier Transform (DFT) — Full-Picture Spectrum Scanner</strong>
+                    <ul>
+                        <li><strong>Technical Principle:</strong> Breaks the entire image down into combinations of smooth sine and cosine waves, outputting both wave strength (<strong>magnitude</strong>) and wave position (<strong>phase</strong>).</li>
+                        <li><strong>Best Scenarios:</strong> Because filtering out specific waves in the frequency domain only requires simple multiplication, the DFT is ideal for analyzing audio frequencies, building equalizers, and removing repeating patterns like scan-line noise from scanned photos.</li>
+                        <li><strong>Main Limitation:</strong> Uses complex numbers and assumes the image repeats endlessly at its edges, creating fake sharp jumps where borders meet—making it poorly suited for compressing everyday photos.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>2. Discrete Cosine Transform (DCT) — JPEG's Compression Engine</strong>
+                    <ul>
+                        <li><strong>Technical Principle:</strong> Drops complex numbers, uses purely real cosine waves, and mirrors the image smoothly at its boundaries so there are no sudden border jumps.</li>
+                        <li><strong>Key Concept (Energy Compaction):</strong> Without fake edge spikes, the DCT packs almost all of an image block's visual information into a few low-frequency numbers in the top-left corner (the <strong>DC</strong> and low <strong>AC coefficients</strong>), leaving most remaining numbers close to zero.</li>
+                        <li><strong>Best Scenarios &amp; Trade-off:</strong> Fast and space-saving, making it the backbone of <strong>JPEG</strong> photos and <strong>H.264</strong> videos. However, because it chops images into separate 8×8 squares, compressing a JPEG too heavily causes visible grid-like <strong>blocking artifacts</strong> where square borders stop matching up.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>3. Discrete Wavelet Transform (DWT) — Space-Frequency Zoom Lens</strong>
+                    <ul>
+                        <li><strong>Technical Principle:</strong> Replaces endless waves with short, stretchable <strong>wavelets</strong> and a pair of high-pass and low-pass filters, splitting the entire image into multiple detail layers—from a blurry overview down to sharp directional edges (<strong>LL, LH, HL, and HH subbands</strong>).</li>
+                        <li><strong>Key Concept (Joint Localization):</strong> Unlike DFT and DCT waves, which stretch across the whole block and only tell you <em>what</em> frequencies exist, the DWT captures both <strong>frequency and spatial location</strong> at the same time without cutting the image into 8×8 squares.</li>
+                        <li><strong>Best Scenarios:</strong> Completely avoids grid-like blocking artifacts and allows websites to load a blurry preview first before sharpening details, making it ideal for <strong>JPEG 2000</strong>, satellite maps, and medical <strong>MRI or CT scans</strong>.</li>
+                    </ul>
+                </li>
+            </ul>
 
-            <h2>自製概念圖</h2>Student ID：s1140364
-            <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
+            <h2>自製概念圖</h2>
+            <p>Student ID：s1140364</p>
+            <figure>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" style="width:100%;max-width:860px;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-family:sans-serif;">
+                    <text x="430" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Spatial-to-Frequency Transformation Pipeline (DFT, DCT &amp; DWT)</text>
+                    
+                    <rect x="30" y="110" width="160" height="140" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                    <text x="110" y="152" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Spatial Domain</text>
+                    <text x="110" y="177" text-anchor="middle" font-size="12.5" fill="#334155">2D Pixel Matrix f(x, y)</text>
+                    <text x="110" y="201" text-anchor="middle" font-size="11.5" fill="#475569">Smooth regions + edges</text>
+
+                    <line x1="190" y1="145" x2="265" y2="85" stroke="#64748b" stroke-width="2"/>
+                    <line x1="190" y1="180" x2="265" y2="180" stroke="#64748b" stroke-width="2"/>
+                    <line x1="190" y1="215" x2="265" y2="275" stroke="#64748b" stroke-width="2"/>
+
+                    <rect x="270" y="55" width="310" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="425" y="82" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#92400e">DFT (Global Spectrum Analyzer)</text>
+                    <text x="425" y="104" text-anchor="middle" font-size="11.5" fill="#451a03">Complex magnitude + phase → global spectral filtering</text>
+
+                    <rect x="270" y="146" width="310" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="425" y="173" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">DCT (Energy-Compaction Engine)</text>
+                    <text x="425" y="195" text-anchor="middle" font-size="11.5" fill="#14532d">Real even-symmetric cosines → concentrated DC/AC blocks</text>
+
+                    <rect x="270" y="237" width="310" height="68" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+                    <text x="425" y="264" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6b21a8">DWT (Space-Frequency Zoom Lens)</text>
+                    <text x="425" y="286" text-anchor="middle" font-size="11.5" fill="#3b0764">LL / LH / HL / HH subbands → joint scale &amp; position</text>
+
+                    <line x1="580" y1="85" x2="665" y2="145" stroke="#64748b" stroke-width="2"/>
+                    <line x1="580" y1="180" x2="665" y2="180" stroke="#64748b" stroke-width="2"/>
+                    <line x1="580" y1="275" x2="665" y2="215" stroke="#64748b" stroke-width="2"/>
+
+                    <rect x="670" y="110" width="160" height="140" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                    <text x="750" y="152" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#9f1239">Coefficient Processing</text>
+                    <text x="750" y="177" text-anchor="middle" font-size="12" fill="#334155">Quantize / Filter / Encode</text>
+                    <text x="750" y="201" text-anchor="middle" font-size="11.5" fill="#475569">IDFT / IDCT / IDWT</text>
+
+                    <text x="430" y="340" text-anchor="middle" font-size="11" fill="#64748b">Credit: Student-created diagram by 鄧昀珍 (s1140364); conceptual architecture adapted from Wallace (1991) and Skodras et al. (2001).</text>
+                </svg>
+                <figcaption>Caption &amp; Credit: This original diagram was created by 鄧昀珍 (TENG YUN-CHEN, s1140364) using vector graphics markup to illustrate how a 2D spatial pixel matrix is transformed into a global spectrum (DFT), compact energy blocks (DCT), or multi-scale localized subbands (DWT) prior to quantization and inverse reconstruction. Conceptual workflow adapted from Wallace (1991) and Skodras et al. (2001).</figcaption>
+            </figure>
 
             <h2>比較或結構化摘要</h2>
 
             <table>
                 <tr>
-                    <th>比較項目</th>
-                    <th>方法 A</th>
-                    <th>方法 B</th>
+                    <th>Comparison Dimension</th>
+                    <th>DFT (Discrete Fourier Transform)</th>
+                    <th>DCT (Discrete Cosine Transform)</th>
+                    <th>DWT (Discrete Wavelet Transform)</th>
                 </tr>
                 <tr>
-                    <td>待填</td>
-                    <td>待填</td>
-                    <td>待填</td>
+                    <td>Basis &amp; Output</td>
+                    <td>Complex sine &amp; cosine waves; outputs complex numbers (magnitude + phase spectra)</td>
+                    <td>Purely real cosine waves (even-symmetric boundaries); outputs real DC/AC coefficients</td>
+                    <td>Finite, scalable wavelets; outputs real multi-scale subbands (LL, LH, HL, HH)</td>
+                </tr>
+                <tr>
+                    <td>Spatial Localization</td>
+                    <td>None (each frequency bin depends on all pixels across the entire window)</td>
+                    <td>Block-local (typically computed independently on 8×8 pixel blocks)</td>
+                    <td>High (preserves both frequency content and spatial coordinates simultaneously)</td>
+                </tr>
+                <tr>
+                    <td>Energy Compaction</td>
+                    <td>Moderate (periodic boundary wrap-around creates artificial high-frequency jumps)</td>
+                    <td>Very high (smooth image energy concentrates in top-left low-frequency coefficients)</td>
+                    <td>Very high (multi-scale subbands align naturally with image hierarchies)</td>
+                </tr>
+                <tr>
+                    <td>Typical Complexity</td>
+                    <td><em>O(N log N)</em> via the Fast Fourier Transform (FFT)</td>
+                    <td><em>O(N log N)</em> via fast algorithms (<em>O(1)</em> per fixed 8×8 block)</td>
+                    <td><em>O(N)</em> linear time via the Lifting Scheme</td>
+                </tr>
+                <tr>
+                    <td>Artifacts &amp; Primary Uses</td>
+                    <td>Edge ringing artifacts; spectral analysis, audio equalizers, frequency filtering</td>
+                    <td>Visible 8×8 blocking artifacts at high compression; JPEG, MPEG, H.264/AVC</td>
+                    <td>No block grid lines (smooth blurring only); JPEG 2000, medical DICOM imaging</td>
                 </tr>
             </table>
 
-            <p>表格資料來源：待填。</p>
+            <p>Table Source: Synthesized from Wallace (1991), Skodras et al. (2001), and the official SciPy documentation (<code>scipy.fft</code>).</p>
 
             <h2>實際應用</h2>
 
             <ol>
-                <li>案例一：待填；來源與支持的主張：待填。</li>
-                <li>案例二：待填；來源與支持的主張：待填。</li>
+                <li><strong>JPEG Still-Image Compression (2D Block-Based DCT):</strong> Under the ISO/IEC 10918-1 (ITU-T T.81) JPEG standard, an image is partitioned into 8×8 pixel blocks and transformed via 2D DCT-II into 1 DC coefficient (average block brightness) and 63 AC coefficients (spatial details). Exploiting the Human Visual System's lower sensitivity to rapid high-frequency changes, a quantization table rounds small high-frequency AC coefficients to zero before zig-zag ordering and entropy coding. Supporting Source &amp; Claim: Wallace, G. K. (1991). <em>The JPEG still picture compression standard</em>. Communications of the ACM, 34(4), 30–44. (<a href="https://doi.org/10.1145/103085.103089" target="_blank" rel="noopener">DOI: 10.1145/103085.103089</a>)</li>
+                <li><strong>Medical DICOM &amp; Satellite Imaging with JPEG 2000 (Multi-Level DWT):</strong> In medical radiology (MRI and CT scans) and remote-sensing satellite imagery, block-based DCT grid lines can obscure critical diagnostic details. JPEG 2000 (ISO/IEC 15444-1) uses a full-frame Discrete Wavelet Transform (DWT) to eliminate blocking artifacts, enable progressive resolution streaming (loading a fast blurry preview before sharp details), and preserve lossless fidelity in Regions of Interest (ROI). Supporting Source &amp; Claim: Skodras, A., Christopoulos, C., &amp; Ebrahimi, T. (2001). <em>The JPEG 2000 still image compression standard</em>. IEEE Signal Processing Magazine, 18(5), 36–58. (<a href="https://doi.org/10.1109/79.952804" target="_blank" rel="noopener">DOI: 10.1109/79.952804</a>)</li>
             </ol>
 
         </section>
@@ -71,11 +169,11 @@
             <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
 
             <ol>
-                <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-                <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-                <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-                <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-                <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+                <li><strong>The JPEG Still Picture Compression Standard</strong>｜Gregory K. Wallace｜Peer-reviewed journal article (<em>Communications of the ACM</em>, Vol. 34, No. 4, pp. 30–44), 1991｜<a href="https://doi.org/10.1145/103085.103089" target="_blank" rel="noopener">https://doi.org/10.1145/103085.103089</a>｜Supports 2D 8×8 DCT energy compaction, DC/AC coefficient layout, and perceptual quantization｜Written by the chair of the ISO JPEG committee, this classic paper clearly illustrates how pixel blocks map to frequency coefficients and explains why DCT outperforms DFT for natural image coding.</li>
+                <li><strong>The JPEG 2000 Still Image Compression Standard</strong>｜Athanassios Skodras, Charilaos Christopoulos, &amp; Touradj Ebrahimi｜Peer-reviewed journal article (<em>IEEE Signal Processing Magazine</em>, Vol. 18, No. 5, pp. 36–58), 2001｜<a href="https://doi.org/10.1109/79.952804" target="_blank" rel="noopener">https://doi.org/10.1109/79.952804</a>｜Supports multi-level DWT subband decomposition, progressive transmission, and DCT vs. DWT architectural trade-offs｜Provides a direct visual and rate-distortion comparison between DCT-based JPEG and DWT-based JPEG 2000, explaining how wavelets eliminate blocking artifacts at low bitrates.</li>
+                <li><strong>A Theory for Multiresolution Signal Decomposition: The Wavelet Representation</strong>｜Stéphane G. Mallat｜Peer-reviewed journal article (<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, Vol. 11, No. 7, pp. 674–693), 1989｜<a href="https://doi.org/10.1109/34.192463" target="_blank" rel="noopener">https://doi.org/10.1109/34.192463</a>｜Supports Multiresolution Analysis (MRA) and Quadrature Mirror Filter (QMF) banks used to compute the 2D DWT｜Establishes the classic pyramid algorithm that makes discrete wavelet decomposition computationally practical for digital images.</li>
+                <li><strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong>｜James W. Cooley &amp; John W. Tukey｜Peer-reviewed journal article (<em>Mathematics of Computation</em>, Vol. 19, No. 90, pp. 297–301), 1965｜<a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1" target="_blank" rel="noopener">https://doi.org/10.1090/S0025-5718-1965-0178586-1</a>｜Supports DFT symmetry exploitation and the <em>O(N log N)</em> Fast Fourier Transform (FFT) algorithm｜Demonstrates how factorizing the DFT reduces computational complexity from <em>O(N²)</em> to <em>O(N log N)</em>, enabling real-time spectral filtering on digital hardware.</li>
+                <li><strong>Fourier Transforms (<code>scipy.fft</code>) — SciPy Tutorial</strong>｜The SciPy Community｜Official technical documentation and tutorial, 2024–2026｜<a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html" target="_blank" rel="noopener">https://docs.scipy.org/doc/scipy/tutorial/fft.html</a>｜Supports mathematical definitions of 1D/2D DFT, FFT, and DCT (Types I–IV), transform invertibility, and coefficient truncation｜Pairs formal mathematical definitions with concise Python examples, including a visual experiment showing how keeping only the first 20 DCT coefficients accurately reconstructs an entire signal.</li>
             </ol>
 
         </section>
@@ -85,15 +183,16 @@
             <h2>與其他章節的關係</h2>
 
             <ul>
-                <li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li>
-                <li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li>
+                <li><a href="section-1.html">Section 1 (Digital Multimedia Representation)</a>: Section 1 explains how analog signals undergo <strong>sampling</strong> and <strong>quantization</strong> into discrete pixel grids. The spatial sampling rate defines the <strong>Nyquist frequency</strong> (the highest spatial frequency representable without distortion); if fine textures exceed this limit prior to sampling, transforming the image via DFT or DCT reveals <strong>aliasing</strong>, where high-frequency energy folds into lower-frequency bins.</li>
+                <li><a href="section-5.html">Section 5 (Color-Space Transformations)</a>: In practical image compression pipelines, frequency-domain transforms operate immediately after Section 5's color conversions—RGB images are first converted into <strong>YCbCr</strong> to separate brightness from color, chroma channels are subsampled, and each resulting plane is passed into the <strong>DCT</strong> to maximize compression efficiency.</li>
+                <li><a href="section-6.html">Section 6 (Efficient Multimedia Processing)</a>: Computing a naive 2D DFT directly takes <em>O(N⁴)</em> operations for an <em>N×N</em> image, which is too slow for real-time video. Connecting to Section 6's optimization strategies, practical systems exploit <strong>transform separability</strong> (splitting 2D transforms into 1D row and column passes), <em>O(N log N)</em> <strong>FFT</strong> butterflies, and 8×8 block partitioning for <strong>CPU SIMD and GPU parallel execution</strong>.</li>
             </ul>
 
             <h2>學習反思</h2>
-            <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+            <p>Studying frequency-domain transformations showed me how changing a signal's mathematical coordinate system simplifies multimedia engineering. Pixel intensities that appear tightly correlated in the spatial domain become sparse and cleanly separated by rate of change once projected onto cosine or wavelet bases, allowing systems to distinguish perceptually vital structures from disposable high-frequency noise. A common beginner misconception is that running a DCT or DWT directly shrinks file size; in reality, frequency transforms only reorganize data and are completely invertible linear operations with the exact same number of coefficients as input pixels, whereas actual compression occurs afterward during quantization and entropy coding. According to Wallace (1991, <em>Communications of the ACM</em>, pp. 33–34, DOI: <code>10.1145/103085.103089</code>), the 2D 8×8 DCT is separable and can be computed via sequential 1D row and column transforms, substantially reducing multiplication operations.</p>
 
             <h2>AI and Source Use</h2>
-            <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
+            <p>A generative AI assistant (Gemini) was used during drafting to organize the comparative structure across DFT, DCT, and DWT, refine plain-language and technical phrasing, and generate the SVG diagram syntax. All technical definitions, computational complexities, standard identifiers (ISO/IEC 10918-1 and ISO/IEC 15444-1), and reference DOIs/URLs were independently verified by the section author (鄧昀珍, s1140364) against the primary peer-reviewed publications (Wallace, 1991; Skodras et al., 2001; Mallat, 1989; Cooley &amp; Tukey, 1965) and the official SciPy documentation.</p>
 
         </section>
 
