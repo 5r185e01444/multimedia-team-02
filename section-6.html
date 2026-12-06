@@ -42,13 +42,20 @@
             <p><strong>Resizing and Upscaling:</strong>Resizing images before processing reduces computational workload, while GPU-based upscaling helps maintain image quality (Mileff, 2025).</p>
             
             <p><h3>2.Memory Access and Data Transfer</h3></p>
-            <p>Processing efficiency is not determined by computing power alone. Memory bandwidth, cache efficiency, and data transfer between CPU and GPU can become major bottlenecks. Even when a GPU provides faster computation, transferring large amounts of data between system memory and GPU memory may reduce the overall performance (Yi, 2024; Byri et al., 2020).</p>
+            <p><strong>Memory Bandwidth:</strong>Limited memory bandwidth and poor cache efficiency can become bottlenecks that affect processing speed.</p>
+            <p><strong>Data Transfer:</strong>Even if GPUs provide faster computation, transferring large amounts of data between CPU and GPU memory may reduce overall performance (Yi, 2024; Byri et al., 2020).</p>
 
+            <p><h3>3. CPU and GPU Utilization</h3></p>
+            <p><strong>CPU:</strong>Suitable for sequential operations and lightweight tasks.</p>
+            <p><strong>GPU:</strong>More effective for highly parallel computations.</p>
+            <p><strong>Hybrid Processing:</strong>Assigning different tasks to the most suitable processor improves resource utilization. GPU-enabled workflows and hybrid rendering are practical examples of balancing processing speed and image quality (Risco & Moltó, 2021; Mileff, 2025).</p>
 
-            <p><h3>1.4 Memory Management</h3></p>
-            <p>The CPU and GPU typically use separate memory spaces. Therefore, transferring data between them requires additional time.</p>
-            <p>If data transfer takes too long, the overall processing performance may not improve significantly, even when the GPU has high computational power.</p>
-            <p>Therefore, efficient multimedia processing must consider not only computational speed but also data transfer overhead, memory bandwidth, and cache efficiency.</p>
+            <p><h3>4. End-to-End Processing Pipelines</h3></p>
+            <p>Efficient multimedia processing should focus on optimizing the entire workflow rather than individual operations. A typical pipeline includes image input, resizing, geometric and frequency transformations, image processing, and output generation.</p>
+            <p>Each stage should be carefully organized to minimize unnecessary data transfers and processing delays. In addition, multi-core task scheduling can improve real-time performance while reducing energy consumption (Wei et al., 2010).</p>
+
+            <p><h3>Overall</h3></p>
+            <p>The key to efficient multimedia processing is balancing computational speed, memory usage, energy consumption, and output quality. Appropriate algorithm selection, resolution management, and hardware resource allocation can significantly improve the performance of the entire processing pipeline.</p>
             
             <h2>自製概念圖</h2>
             <p><img src="Multimedia Input (1).png" alt="CPU-GPU Collaborative Architecture for Efficient Multimedia Processing"></p>
