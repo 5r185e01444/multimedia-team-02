@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>第 4 章｜章節名稱待填｜多媒體學習站</title>
+    <title>Section 4｜Frequency-Domain Transformations｜多媒體學習站</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,17 +26,16 @@
 
     <main>
 
-        <section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section>
 
         <section>
 
-            <h2>章節主題與負責人</h2>
-            <p>章節名稱：待填｜姓名：待填｜學號：待填</p>
+            <h2>Section Topics and Responsible Persons</h2>
+            <p>Section Topics：Frequency-Domain Transformations｜Name：鄧昀珍TENG YUN-CHEN　｜Student ID：s1140364</p>
 
-            <h2>核心概念</h2>
-            <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
+            <h2>Original Explanation</h2>
+            <p>2. Original ExplanationCore Principle: Spatial Domain vs. Frequency DomainThe Problem with Raw Pixels (Spatial Domain): Normally, a computer stores an image by recording how bright every single pixel is at each spot on the screen. Because nearby pixels—such as a clear blue sky or a white wall—usually have nearly identical colors, this creates heavy spatial redundancy that wastes storage space.Changing Perspective (Frequency Domain): Frequency-domain transformations measure how fast brightness changes from one area to the next instead of listing individual pixel values. Smooth regions with gradual transitions become low-frequency components (which form the main shape and background), while sudden jumps in brightness become high-frequency components (which represent sharp edges, fine textures like hair, and random noise). Separating these components makes it easy to keep vital structures and trim away details human eyes barely notice.1. Discrete Fourier Transform (DFT) — Full-Picture Spectrum ScannerTechnical Principle: Breaks the entire image down into combinations of smooth sine and cosine waves, outputting both wave strength (magnitude) and wave position (phase).Best Scenarios: Because filtering out specific waves in the frequency domain only requires simple multiplication, the DFT is ideal for analyzing audio frequencies, building equalizers, and removing repeating patterns like scan-line noise from scanned photos.Main Limitation: Uses complex numbers and assumes the image repeats endlessly at its edges, creating fake sharp jumps where borders meet—making it poorly suited for compressing everyday photos.2. Discrete Cosine Transform (DCT) — JPEG's Compression EngineTechnical Principle: Drops complex numbers, uses purely real cosine waves, and mirrors the image smoothly at its boundaries so there are no sudden border jumps.Key Concept (Energy Compaction): Without fake edge spikes, the DCT packs almost all of an image block's visual information into a few low-frequency numbers in the top-left corner (the DC and low AC coefficients), leaving most remaining numbers close to zero.Best Scenarios & Trade-off: Fast and space-saving, making it the backbone of JPEG photos and H.264 videos. However, because it chops images into separate $8\times8$ squares, compressing a JPEG too heavily causes visible grid-like blocking artifacts where square borders stop matching up.3. Discrete Wavelet Transform (DWT) — Space-Frequency Zoom LensTechnical Principle: Replaces endless waves with short, stretchable wavelets and a pair of high-pass and low-pass filters, splitting the entire image into multiple detail layers—from a blurry overview down to sharp directional edges (LL, LH, HL, and HH subbands).Key Concept (Joint Localization): Unlike DFT and DCT waves, which stretch across the whole block and only tell you what frequencies exist, the DWT captures both frequency and spatial location at the same time without cutting the image into $8\times8$ squares.Best Scenarios: Completely avoids grid-like blocking artifacts and allows websites to load a blurry preview first before sharpening details, making it ideal for JPEG 2000, satellite maps, and medical MRI or CT scans.</p>Student ID：s1140364
 
-            <h2>自製概念圖</h2>
+            <h2>自製概念圖</h2>Student ID：s1140364
             <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
 
             <h2>比較或結構化摘要</h2>
