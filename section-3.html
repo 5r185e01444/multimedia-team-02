@@ -225,11 +225,94 @@
         </section>
 
         <!-- 4. Comparison -->
-        <section>
-            <h2>4. Comparison of Geometric Transformations</h2>
+<section>
+    <h2>4. Comparison of Geometric Transformations</h2>
 
-            <p>To be completed in Week 3.</p>
-        </section>
+    <p>
+        The following table compares five common geometric
+        transformations based on their main functions,
+        matrix representations, preserved geometric
+        properties, and typical applications.
+    </p>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Transformation</th>
+                    <th>Main Function</th>
+                    <th>Matrix Representation</th>
+                    <th>Preserved Properties</th>
+                    <th>Typical Application</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Translation</td>
+                    <td>Changes position</td>
+                    <td>2 × 3 affine matrix</td>
+                    <td>Shape, size, and angles</td>
+                    <td>Image alignment</td>
+                </tr>
+
+                <tr>
+                    <td>Rotation</td>
+                    <td>Changes orientation</td>
+                    <td>2 × 3 affine matrix</td>
+                    <td>Distances and angles</td>
+                    <td>Image orientation correction</td>
+                </tr>
+
+                <tr>
+                    <td>Scaling</td>
+                    <td>Changes size</td>
+                    <td>2 × 3 affine matrix</td>
+                    <td>Straight and parallel lines</td>
+                    <td>Image resizing</td>
+                </tr>
+
+                <tr>
+                    <td>Affine Transformation</td>
+                    <td>Combines linear operations and translation</td>
+                    <td>2 × 3 affine matrix</td>
+                    <td>Straight and parallel lines</td>
+                    <td>Image registration</td>
+                </tr>
+
+                <tr>
+                    <td>Perspective Transformation</td>
+                    <td>Changes projective geometry</td>
+                    <td>3 × 3 homography matrix</td>
+                    <td>Straight lines, but not necessarily parallel lines</td>
+                    <td>Document rectification</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        <em>
+            Table 1. Comparison of common geometric
+            image transformations.
+        </em>
+    </p>
+
+    <p>
+        Translation, rotation, and scaling are special cases
+        of affine transformations. Perspective transformations
+        provide a more general model for correcting projective
+        distortion. The appropriate transformation depends
+        on the geometric properties that must be preserved.
+    </p>
+
+    <p>
+        <strong>Table Sources:</strong>
+        [1] Szeliski (2022),
+        [2] OpenCV Geometric Transformations of Images,
+        and [3] OpenCV Geometric Image Transformations.
+    </p>
+</section>
 
         <!-- 5. Practical Applications -->
         <section>
