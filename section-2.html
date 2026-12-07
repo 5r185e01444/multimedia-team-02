@@ -28,12 +28,41 @@
       <p>Student ID：1140360</p>
 
       <h2>Core Concepts</h2>
-      <p>Image resizing changes image dimensions through interpolation, which estimates pixel values from existing pixels. Upsampling enlarges images, while downsampling reduces their size and may cause aliasing.</p>
+      <p>Image resizing is a fundamental technique in digital image processing that changes the spatial dimensions of an image. Since the original and resized images have different pixel grids, interpolation is used to estimate pixel values at new locations based on existing pixels. The selection of an interpolation method directly affects image sharpness, detail preservation, visual quality, and computational efficiency (Getreuer, 2011).</p>
 
-      <p>Nearest neighbor is fast but may produce jagged edges. Bilinear provides smoother results, while bicubic and Lanczos generally preserve more details but require more computation.</p>
+      
+      <p><h3>1. Upsampling and Downsampling</h3>h3></p>
 
-      <p>The choice of method depends on the balance between image quality and processing speed. Common applications include web design, digital photography, and real-time video processing.</p>
+      <p><strong>Upsampling:</strong> Increases the number of pixels to enlarge an image. Interpolation estimates additional pixel values from neighboring pixels. However, increasing image resolution does not necessarily recover details that were absent from the original image.</p>
+      <p><strong>Downsampling:</strong> Reduces the number of pixels to produce a smaller image. It can reduce storage requirements, transmission bandwidth, and computational workload, but may also result in the loss of fine details.</p>
+      <p><strong>Resampling:</strong>Reconstructs an image on a different pixel grid. Both upsampling and downsampling involve resampling, which requires appropriate interpolation or filtering techniques to maintain visual quality (Turkowski, 1990).</p>
+     
+      <p><h3>2. Image Interpolation Methods</h3>h3></p>
 
+      <p><strong>Nearest Neighbor Interpolation:</strong> Assigns the value of the closest original pixel to each new pixel. Since it requires minimal computation, it is suitable for rapid image processing and pixel art. However, it may produce blocky patterns and jagged edges.</p>
+      <p><strong>Bilinear Interpolation:</strong> Calculates a weighted average of four neighboring pixels according to their distances from the target location. It produces smoother transitions than nearest neighbor interpolation but may reduce image sharpness.</p>
+      <p><strong>Bicubic Interpolation:</strong>Estimates new pixel values using sixteen neighboring pixels and cubic functions. Compared with bilinear interpolation, it generally provides smoother transitions and better detail preservation, although it requires more computational resources (Getreuer, 2011; Han, 2013).</p>
+
+      <p><h3>3. Aliasing and Anti-aliasing</h3>h3></p>
+
+      <p><strong>Aliasing:</strong> Occurs when the sampling rate is insufficient to represent high-frequency image information accurately. During downsampling, fine textures and repetitive patterns may become distorted, producing jagged edges, false patterns, or moiré effects.</p>
+      <p><strong>Anti-aliasing:</strong> Applies low-pass filtering before downsampling to suppress high-frequency components that cannot be represented at the reduced resolution. This process minimizes unwanted visual artifacts and improves the accuracy of the resized image.</p>
+      <p><strong>Detail Preservation:</strong>Although anti-aliasing reduces distortions, excessive filtering may cause image blurring. Therefore, an appropriate balance between artifact reduction and detail preservation is essential (scikit-image, n.d.).</p>
+
+      <p><h3>4. Quality–Speed Trade-offs</h3>h3></p>
+
+      <p><strong>Computational Efficiency:</strong> Nearest neighbor and bilinear interpolation generally require fewer calculations, making them suitable for real-time applications and devices with limited computational resources.</p>
+      <p><strong>Visual Quality:</strong> Bicubic and Lanczos interpolation generally provide better detail preservation and smoother image reconstruction. However, their higher computational requirements may increase processing time.</p>
+      <p><strong>Algorithm Selection:</strong>No single interpolation method is optimal for every application. The appropriate method depends on the scaling ratio, image characteristics, available computational resources, and desired output quality (OpenCV, 2025).</p>
+      
+      <p><h3>5. Practical Applications</h3>h3></p>
+
+      <p><strong>Web Development:</strong> Downsampling reduces image dimensions, potentially decreasing file sizes and improving website loading speed.</p>
+      <p><strong>Digital Photography:</strong> Bicubic and Lanczos interpolation are commonly used for high-quality image enlargement, photo editing, and printing.</p>
+
+      <p><h3>Overall</h3></p>
+      <p>The key to effective image resizing and interpolation is balancing visual quality, computational efficiency, and detail preservation. Appropriate interpolation methods should be selected according to specific application requirements, while anti-aliasing should be considered during downsampling to minimize visual distortions. Understanding these techniques enables more efficient and reliable multimedia processing.</p>
+      
       <h2>自製概念圖</h2>
       <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
 
