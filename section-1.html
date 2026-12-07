@@ -1,64 +1,100 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>第 1 章｜章節名稱待填｜多媒體學習站</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 1 章｜數位多媒體表示法｜Digital Multimedia Representation｜多媒體學習站</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-    <h1>第 1 章｜章節名稱待填</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="requirements.html">Project Requirements</a>
-      <a href="github-guide.html">GitHub Guide</a>
-      <a href="resources.html">Resource Library</a>
-      <a href="contributions.html">Team Contributions</a>
-    </nav>
-  </header>
+<header>
+<p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+<h1>第 1 章｜數位多媒體表示法｜Digital Multimedia Representation</h1>
+<nav>
+<a href="index.html">首頁</a><a href="requirements.html">作業要求</a>
+<a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a>
+<a href="contributions.html">分工紀錄</a>
+</nav>
+</header>
+<main>
 
-  <main>
-    <section class="notice">
-      這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。
-    </section>
+<section>
+<h2>章節主題與負責人｜Topic and Author</h2>
+<p><strong>數位多媒體表示法 Digital Multimedia Representation</strong><br>
+姓名：蕭歆嬡｜學號：1140340｜負責章節：第 1 章</p>
+<p><strong>English:</strong> This section explains how continuous real-world signals, such as sound and light, are represented as digital data that computers can store, process, and transmit.</p>
+<h2>核心概念｜Core Concepts</h2>
+<p>現實世界的聲音、亮度與色彩通常是連續變化的類比訊號；電腦則使用有限的數位數值表示資料。類比轉數位的基本流程包含取樣（Sampling）、量化（Quantization）與編碼（Encoding）。取樣是在固定時間間隔測量訊號，將連續時間轉為離散時間；取樣頻率越高，越能描述快速變化，但資料量也會增加。若取樣頻率不足，可能產生混疊（Aliasing），使高頻訊號被錯誤表示。對最高頻率為 \(f_{max}\) 的理想帶限訊號，取樣頻率通常需高於 \(2f_{max}\)，實務上也會使用抗混疊濾波器。</p>
+<p>量化則把每個取樣值映射到有限的振幅階級。若每個樣本使用 n 個位元，最多可表示 \(2^n\) 個不同階級；位元深度越高，量化階級越細，通常能降低量化誤差，但檔案或傳輸所需位元數也會增加。最後，編碼把量化結果轉成二進位序列。數位影像也使用類似概念：影像由像素（Pixel）組成，解析度表示像素數量，色彩位元深度則影響每個像素可表示的色彩數量。</p>
+<p><strong>English:</strong> Analog-to-digital conversion commonly involves sampling, quantization, and encoding. Sampling measures a signal at regular time intervals. If the sampling rate is too low, aliasing may occur; a band-limited signal requires a rate above twice its highest frequency in the ideal Nyquist condition. Quantization maps each sample to one of a finite number of amplitude levels. With n bits, up to \(2^n\) levels can be represented. Encoding then stores these values as binary data. For images, pixels form a spatial grid: resolution describes the number of pixels, while bit depth determines how many values or colors can be represented.</p>
+</section>
 
-    <section>
-      <h2>章節主題與負責人</h2>
-      <p>章節名稱：待填｜姓名：待填｜學號：待填</p>
+<section>
+<h2>自製概念圖｜Student-made Process Diagram</h2>
+<figure>
+<svg viewBox="0 0 900 170" role="img" aria-label="類比訊號轉換為數位資料的流程圖" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
+<defs><marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"/></marker></defs>
+<g font-family="sans-serif" text-anchor="middle" font-size="20" fill="#173460">
+<rect x="15" y="48" width="155" height="72" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="92" y="78">類比訊號</text><text x="92" y="103" font-size="14">Analog</text>
+<rect x="195" y="48" width="155" height="72" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="272" y="78">取樣</text><text x="272" y="103" font-size="14">Sampling</text>
+<rect x="375" y="48" width="155" height="72" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="452" y="78">量化</text><text x="452" y="103" font-size="14">Quantization</text>
+<rect x="555" y="48" width="155" height="72" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="632" y="78">編碼</text><text x="632" y="103" font-size="14">Encoding</text>
+<rect x="735" y="48" width="150" height="72" rx="12" fill="#d9f1e5" stroke="#28734d"/><text x="810" y="78">數位資料</text><text x="810" y="103" font-size="14">Digital Data</text>
+</g>
+<g stroke="#315b91" stroke-width="3" marker-end="url(#arr1)"><path d="M170 84 H190"/><path d="M350 84 H370"/><path d="M530 84 H550"/><path d="M710 84 H730"/></g>
+</svg>
+<figcaption>圖 1. 本頁自行繪製之類比轉數位流程示意圖。依據 Analog Devices 的取樣與量化說明整理，非直接複製原圖。</figcaption>
+</figure>
+<p><strong>English caption:</strong> Figure 1. An original diagram of the analog-to-digital conversion pipeline, summarized from Analog Devices' explanation of sampling and quantization.</p>
+</section>
 
-      <h2>核心概念</h2>
-      <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
+<section>
+<h2>比較與結構化摘要｜Comparison</h2>
+<table>
+<tr><th>項目 Item</th><th>取樣 Sampling</th><th>量化 Quantization</th><th>編碼 Encoding</th></tr>
+<tr><td>處理對象</td><td>時間／空間位置</td><td>振幅／像素數值</td><td>量化後的數值</td></tr>
+<tr><td>主要作用</td><td>固定間隔取得樣本</td><td>映射到有限階級</td><td>轉成二進位表示</td></tr>
+<tr><td>常見影響</td><td>取樣不足造成混疊</td><td>階級有限產生量化誤差</td><td>決定資料表示與儲存格式</td></tr>
+<tr><tr><td>English summary</td><td>Choose sample positions</td><td>Choose discrete value levels</td><td>Represent values in bits</td></tr>
+</table>
+<p>表格依據 Analog Devices 的 ADC 教材與 ITU-R BT.601 數位視訊編碼規範整理。</p>
+</section>
 
-      <h2>自製概念圖</h2>
-      <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
+<section>
+<h2>實際應用｜Real-world Applications</h2>
+<ol>
+<li><strong>數位錄音 Digital audio:</strong> 麥克風先將聲音轉為電訊號，再由 ADC 取樣、量化及編碼。取樣率與位元深度會影響可表示的頻率範圍、動態範圍與資料量。參考 Analog Devices 的 ADC 基礎教材。</li>
+<li><strong>數位電視 Digital television:</strong> ITU-R BT.601 規範數位電視的取樣結構、亮度與色差訊號，以及 8-bit 或 10-bit PCM 編碼等參數，顯示數位表示需要一致的標準，才能支援設備間交換。</li>
+</ol>
+<p><strong>English:</strong> Digital audio uses ADC to convert microphone signals into samples and binary values. Digital television follows standards such as ITU-R BT.601 to define sampling and component coding so that equipment can exchange video consistently.</p>
+</section>
 
-      <h2>比較或結構化摘要</h2>
-      <table>
-        <tr>
-          <th>比較項目</th>
-          <th>方法 A</th>
-          <th>方法 B</th>
-        </tr>
-        <tr>
-          <td>待填</td>
-          <td>待填</td>
-          <td>待填</td>
-        </tr>
-      </table>
-      <p>表格資料來源：待填。</p>
+<section>
+<h2>延伸閱讀｜Annotated References</h2>
+<ol>
+<li><strong>AC and DC Data Acquisition Signal Chains Made Easy</strong>｜Analog Devices｜技術文章｜網址：<a href="https://www.analog.com/en/resources/analog-dialogue/articles/ac-and-dc-data-acquisition-signal-chains-made-easy.html">Analog Devices</a>。支持取樣、量化、混疊與 Nyquist 條件；適合快速理解 ADC 流程。</li>
+<li><strong>ADC Basics: Essential ADC Concepts</strong>｜Analog Devices｜教學教材｜2026｜網址：<a href="https://ez.analog.com/cfs-file/__key/articles/8a56fb5ed0454b23996ae2e309e29f31-a-ef8121e1a1bd423fab7335f41be05ee8/2110.ADC-Basics_5F00_-Module-1-_2D00_-Essential-ADC-Concepts.pdf">PDF 教材</a>。支持解析度、量化、參考電壓與量化雜訊；有學習目標與圖示，適合入門。</li>
+<li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television</strong>｜International Telecommunication Union｜國際技術標準｜2011｜網址：<a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">ITU 官方標準</a>。支持數位視訊取樣、PCM 與位元深度；屬本章權威技術來源。</li>
+<li><strong>Certain Topics in Telegraph Transmission Theory</strong>｜Harry Nyquist｜期刊論文｜1928｜DOI：<a href="https://doi.org/10.1109/JRPROC.1928.221463">10.1109/JRPROC.1928.221463</a>。提供取樣理論的重要歷史基礎；適合追溯 Nyquist 概念。</li>
+<li><strong>Digital Representation of Sound and Images</strong>｜Open educational resource / MIT OpenCourseWare learning materials｜教學資源｜網址：<a href="https://ocw.mit.edu/">MIT OpenCourseWare</a>。可延伸理解數位訊號與多媒體資料表示；作為課外補充，閱讀時應搭配本章列出的標準與 ADC 教材。</li>
+</ol>
+</section>
 
-      <h2>實際應用</h2>
-      <ol>
-        <li>案例一：待填；來源與支持的主張：待填。</li>
-        <li>案例二：待填；來源與支持的主張：待填。</li>
-      </ol>
-    </section>
+<section>
+<h2>與其他章節的關係｜Connections</h2>
+<ul>
+<li><a href="section-2.html">第 2 章：影像縮放與內插 / Image Resizing and Interpolation</a>：本章說明像素如何形成數位影像；第 2 章則處理像素網格改變時，如何估算新位置的像素值。</li>
+<li><a href="section-5.html">第 5 章：色彩空間轉換 / Color-Space Transformations</a>：本章介紹像素以數值儲存；第 5 章進一步說明同一像素如何用 RGB、HSV 或 YCbCr 等不同座標系統表示。</li>
+</ul>
+<h2>學習反思｜Reflection</h2>
+<p>我理解到數位化不只是把訊號「變成 0 和 1」，而是先決定在哪些時間或位置取樣，再決定數值精細程度，最後才編碼。取樣率高不代表所有品質都一定更好，因為量化位元深度、濾波與資料格式也會影響結果。查閱 Analog Devices 教材後，我確認取樣不足可能造成混疊；因此實際系統需考慮訊號頻寬與抗混疊濾波器。</p>
+<p><strong>English:</strong> I learned that digitization is a sequence of design choices, not simply converting everything into zeros and ones. Sampling rate, quantization depth, filtering, and encoding all affect the result. The Analog Devices material helped me verify why insufficient sampling can cause aliasing and why practical systems use anti-alias filtering.</p>
+<h2>AI and Source Use</h2>
+<p>本頁使用 ChatGPT 協助整理章節架構、雙語表達與 HTML 排版；技術主張以 Analog Devices 教材及 ITU-R BT.601 官方標準交叉查核。圖 1 為依據文字資料自行繪製的流程圖，未直接使用外部圖片。提交前應由作者再次開啟來源並確認內容符合課堂講授。</p>
+<p><strong>English:</strong> ChatGPT assisted with outlining, bilingual wording, and HTML formatting. Technical claims were checked against Analog Devices learning materials and the ITU-R BT.601 recommendation. Figure 1 was created for this page rather than copied from an external image.</p>
+</section>
 
-    <section>
-      <h2>延伸閱讀：至少五項附註資源</h2>
-      <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
-      <ol>
-        <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-        <li>待填：標題｜作者／
+</main>
+<footer>Introduction to Multimedia Communications｜Group 11 · Section 1</footer>
+</body>
+</html>
