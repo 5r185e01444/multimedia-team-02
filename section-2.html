@@ -63,29 +63,59 @@
       <p><h3>Overall</h3></p>
       <p>The key to effective image resizing and interpolation is balancing visual quality, computational efficiency, and detail preservation. Appropriate interpolation methods should be selected according to specific application requirements, while anti-aliasing should be considered during downsampling to minimize visual distortions. Understanding these techniques enables more efficient and reliable multimedia processing.</p>
       
-      <h2>自製概念圖</h2>
-      <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
+      <h2>Custom concept diagram</h2>
+      <p><img src="image resizing and interpolation.png" ></p>
+      <p>Source: Self-created diagram with AI assistance</p>
 
-      <h2>比較或結構化摘要</h2>
+      <h2>Comparison of Image Interpolation Methods</h2>
       <table>
         <tr>
-          <th>比較項目</th>
-          <th>方法 A</th>
-          <th>方法 B</th>
+          <th>Feature</th>
+          <th>	Nearest Neighbor</th>
+          <th>	Bilinear</th>
+          <th>Bicubic</th>
+          <th>Lanczos4</th>
         </tr>
         <tr>
-          <td>待填</td>
-          <td>待填</td>
-          <td>待填</td>
+          <td>Speed</td>
+          <td>Very fast</td>
+          <td>Fast</td>
+          <td>Moderate</td>
+          <td>Generally slower</td>
+        </tr>
+        <tr>
+          <td>Image Quality</td>
+          <td>Blocky</td>
+          <td>Smooth</td>
+          <td>Detailed</td>
+          <td>Sharp and detailed</td>
+        </tr>
+        <tr>
+          <td>Limitation</td>
+          <td>Jagged edges</td>
+          <td>Blurring</td>
+          <td>Higher computational cost</td>
+          <td>Ringing artifacts</td>
+        </tr>
+        <tr>
+          <td>Application</td>
+          <td>Pixel art</td>
+          <td>Real-time video</td>
+          <td>Photo editing</td>
+          <td>High-quality resizing</td>
         </tr>
       </table>
-      <p>表格資料來源：待填。</p>
+      <p>Getreuer(2011) and OpenCV</p>
 
-      <h2>實際應用</h2>
-      <ol>
-        <li>案例一：待填；來源與支持的主張：待填。</li>
-        <li>案例二：待填；來源與支持的主張：待填。</li>
-      </ol>
+      <h2>Practical Applications</h2>
+      <h3>1. Web Development – Google Lighthouse</h3>
+
+    <p>Image downsampling is widely used in web development to reduce image dimensions and file sizes. Google Lighthouse identifies oversized images and recommends serving appropriately sized images to improve website loading speed and reduce network bandwidth consumption.</p>
+      
+    <h3>2. Digital Photography – Adobe Photoshop</h3>
+
+    <p>Adobe Photoshop provides several interpolation methods for image resizing. Bicubic Smoother is suitable for enlarging photographs because it produces smooth transitions, while Bicubic Sharper is designed for image reduction to help maintain sharpness. These methods are useful in photo editing and professional printing.</p>
+
     </section>
 
         <section>
