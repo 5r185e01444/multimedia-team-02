@@ -75,18 +75,17 @@
     <main>
 
         <section>
-
-            <h2>Section Topics and Responsible Persons</h2>
-            <p>Section Topics：Frequency-Domain Transformations<br>
-               Name：鄧昀珍 TENG YUN-CHEN<br>
-               Student ID：s1140364</p>
-
             <h2>Original Explanation</h2>
-            <p>Raw images use the <strong>spatial domain</strong>, recording pixel brightness at each (x, y) position, which creates heavy <strong>spatial redundancy</strong> in smooth areas. <strong>Frequency-domain transformations</strong> convert pixels into waves of varying speeds: slow changes become <strong>low-frequency components</strong> (main shapes), while sharp edges and noise become <strong>high-frequency components</strong>.</p>
+            <p>Raw digital images are stored in the <strong>spatial domain</strong>, which records pixel brightness at every (x, y) position. Because adjacent pixels in real photos—such as a clear sky or a smooth wall—often share nearly identical colors, storing raw pixel grids creates heavy <strong>spatial redundancy</strong>.</p>
+
+            <p><strong>Frequency-domain transformations</strong> solve this by rewriting pixel grids as combinations of waves moving at different speeds. Gradual brightness changes become <strong>low-frequency components</strong> (carrying main shapes and overall lighting), while sharp edges, fine textures, and noise become <strong>high-frequency components</strong>. Because human eyes are far less sensitive to tiny high-frequency details, separating these bands lets engineers compress or filter images efficiently.</p>
+
             <ul>
-                <li><strong>Discrete Fourier Transform (DFT):</strong> Decomposes an image into sine and cosine waves (<strong>magnitude</strong> and <strong>phase</strong>). Because frequency filtering is simple multiplication, it excels at audio analysis and removing periodic noise, though complex math and periodic border jumps make it inefficient for photo compression.</li>
-                <li><strong>Discrete Cosine Transform (DCT):</strong> Uses real cosine waves with smooth mirror-like borders, achieving strong <strong>energy compaction</strong> by packing visual data into a few top-left coefficients (<strong>DC</strong> and low <strong>AC</strong>). It powers <strong>JPEG</strong> and <strong>H.264</strong>, though independent 8×8 blocks can cause grid-like <strong>blocking artifacts</strong>.</li>
-                <li><strong>Discrete Wavelet Transform (DWT):</strong> Uses short, scalable <strong>wavelets</strong> and filter banks to split an image into multi-scale subbands (<strong>LL, LH, HL, HH</strong>), capturing both <strong>frequency and spatial location</strong>. Avoiding 8×8 blocks eliminates grid artifacts and enables progressive loading in <strong>JPEG 2000</strong> and medical <strong>MRI/CT scans</strong>.</li>
+                <li><strong>Discrete Fourier Transform (DFT):</strong> Decomposes an image into sine and cosine waves, outputting both wave strength (<strong>magnitude</strong>) and alignment (<strong>phase</strong>). Because filtering out specific frequencies in this domain only requires simple multiplication, DFT is great for audio spectrum analysis and removing repeating scan-line noise. However, it relies on complex numbers and assumes the image repeats periodically at its edges, creating artificial border jumps that make it inefficient for everyday photo compression.</li>
+
+                <li><strong>Discrete Cosine Transform (DCT):</strong> Drops complex numbers in favor of purely real cosine waves and mirrors the image smoothly at its boundaries to prevent fake edge spikes. This gives the DCT strong <strong>energy compaction</strong>, packing almost all visual energy into a few top-left coefficients (<strong>DC</strong> and low <strong>AC</strong>). It serves as the core engine behind <strong>JPEG</strong> and <strong>H.264</strong>, though splitting images into independent 8×8 blocks can create visible grid-like <strong>blocking artifacts</strong> under heavy compression.</li>
+
+                <li><strong>Discrete Wavelet Transform (DWT):</strong> Replaces endless waves with short, scalable <strong>wavelets</strong> and filter banks to split the full image into multi-scale subbands (<strong>LL, LH, HL, HH</strong>). Unlike DFT and DCT, which only tell you <em>which</em> frequencies exist, DWT captures both <strong>frequency and spatial location</strong> at the same time. Processing the whole frame without 8×8 grid cuts eliminates blocking artifacts and supports progressive blurry-to-sharp loading in <strong>JPEG 2000</strong> and medical <strong>MRI/CT scans</strong>.</li>
             </ul>
 
             <h2>Student-Created Concept Diagram</h2>
