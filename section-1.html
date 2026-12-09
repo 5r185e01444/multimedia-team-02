@@ -6,7 +6,6 @@
 <title>Section 1 | Digital Multimedia Representation</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.zh{color:#53627a;background:#f7f9fc;border-left:3px solid #9bb4d4;padding:.6rem .85rem;margin:.35rem 0 1rem;font-size:.94em}
 .note{color:#53627a;font-size:.92em}
 figure{margin:1rem 0}
 figcaption{color:#53627a;font-size:.9em;margin-top:.5rem}
@@ -18,34 +17,29 @@ table{font-size:.94em}
 <header>
 <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
 <h1>Section 1 | Digital Multimedia Representation</h1>
-<p>數位多媒體表示法</p>
 <nav>
-<a href="index.html">Home / 首頁</a>
+<a href="index.html">Home</a>
 <a href="section-1.html">Section 1</a>
 <a href="section-2.html">Section 2</a>
 <a href="section-3.html">Section 3</a>
 <a href="section-4.html">Section 4</a>
 <a href="section-5.html">Section 5</a>
 <a href="section-6.html">Section 6</a>
-<a href="resources.html">Resource Library / 資源庫</a>
-<a href="contributions.html">Team Contributions / 分工紀錄</a>
+<a href="resources.html">Resource Library</a>
+<a href="contributions.html">Team Contributions</a>
 </nav>
 </header>
 <main>
 <section>
 <h2>1. Topic and Author</h2>
-<p><strong>Digital Multimedia Representation</strong><br>Author: 蕭歆嬡 · Student ID: 1140340 · Section 1</p>
-<p class="zh">數位多媒體表示法｜負責人：蕭歆嬡｜學號：1140340｜第 1 章。</p>
+<p><strong>Digital Multimedia Representation</strong><br>Author: Student 1140340 · Section 1</p>
 <h2>2. Core Concepts</h2>
 <h3>2.1 From Analog Signals to Digital Data</h3>
 <p>Real-world information such as sound, light, and temperature is often continuous. Computers store and process information as discrete binary data. Analog-to-digital conversion (ADC) commonly involves three stages: <strong>sampling, quantization, and encoding</strong>. Sampling measures a signal at selected time intervals. It changes a continuous-time signal into a sequence of samples. If the sampling rate is too low for the signal bandwidth, aliasing may occur, causing different frequency components to appear indistinguishable in the sampled signal.</p>
-<p class="zh">聲音、光線與溫度等現實資訊通常是連續的；電腦則以離散的二進位資料儲存與處理資訊。類比數位轉換（ADC）通常包含取樣、量化與編碼三個階段。取樣是在選定的時間間隔測量訊號；若取樣率不足以涵蓋訊號頻寬，就可能產生混疊，使不同頻率成分在取樣後難以區分。</p>
 <h3>2.2 Sampling, Quantization, and Encoding</h3>
 <p>For an ideally band-limited signal with a highest frequency of <em>f</em><sub>max</sub>, the Nyquist sampling condition requires a sampling frequency of at least <strong>2f</strong><sub>max</sub>. In practical systems, an anti-aliasing low-pass filter is commonly applied before sampling. Quantization maps each sample's amplitude to one value from a finite set of levels. With <em>n</em> bits per sample, up to 2<sup>n</sup> different levels can be represented. Increasing bit depth can reduce quantization error, but it also increases the amount of data. Encoding then represents the quantized values as binary code for storage or transmission.</p>
-<p class="zh">對最高頻率為 f<sub>max</sub> 的理想限頻訊號，Nyquist 取樣條件要求取樣頻率至少為 2f<sub>max</sub>。實際系統通常會在取樣前使用抗混疊低通濾波器。量化將每個樣本的振幅對應到有限數量的階級；每個樣本使用 n 位元時，最多可表示 2<sup>n</sup> 個不同階級。增加位元深度能降低量化誤差，但也會增加資料量。編碼則將量化值轉成二進位碼，以便儲存或傳輸。</p>
 <h3>2.3 Digital Images</h3>
 <p>A digital image is represented as a two-dimensional grid of pixels. <strong>Resolution</strong> describes the number of pixels, commonly written as width × height. <strong>Bit depth</strong> describes how many bits represent a pixel or an individual color channel. For example, an 8-bit grayscale channel can represent 256 intensity levels. Higher resolution can preserve more spatial detail, while greater bit depth can represent finer intensity changes. Both can increase storage and transmission requirements.</p>
-<p class="zh">數位影像以二維像素網格表示。解析度通常以寬 × 高的像素數表示；位元深度則表示像素或個別色彩通道使用多少位元。例如，8-bit 灰階通道可表示 256 個亮度階級。較高解析度能保留更多空間細節，較高位元深度則能表示更細微的亮度變化，但兩者都可能增加儲存與傳輸需求。</p>
 </section>
 
 <section>
@@ -54,15 +48,15 @@ table{font-size:.94em}
 <svg viewBox="0 0 900 175" role="img" aria-label="Analog-to-digital conversion process" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
 <defs><marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"/></marker></defs>
 <g font-family="sans-serif" text-anchor="middle" font-size="19" fill="#173460">
-<rect x="12" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="92" y="78">Analog signal</text><text x="92" y="103" font-size="14">類比訊號</text>
-<rect x="192" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="272" y="78">Sampling</text><text x="272" y="103" font-size="14">取樣</text>
-<rect x="372" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="452" y="78">Quantization</text><text x="452" y="103" font-size="14">量化</text>
-<rect x="552" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="632" y="78">Encoding</text><text x="632" y="103" font-size="14">編碼</text>
-<rect x="732" y="48" width="155" height="76" rx="12" fill="#d9f1e5" stroke="#28734d"/><text x="809" y="78">Digital data</text><text x="809" y="103" font-size="14">數位資料</text>
+<rect x="12" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="92" y="88">Analog signal</text>
+<rect x="192" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="272" y="88">Sampling</text>
+<rect x="372" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="452" y="88">Quantization</text>
+<rect x="552" y="48" width="160" height="76" rx="12" fill="#e2ecfb" stroke="#315b91"/><text x="632" y="88">Encoding</text>
+<rect x="732" y="48" width="155" height="76" rx="12" fill="#d9f1e5" stroke="#28734d"/><text x="809" y="88">Digital data</text>
 </g>
 <g stroke="#315b91" stroke-width="3" marker-end="url(#arrow1)"><path d="M172 86 H188"/><path d="M352 86 H368"/><path d="M532 86 H548"/><path d="M712 86 H728"/></g>
 </svg>
-<figcaption>Figure 1. Original process diagram created for this page. The stages are summarized from the ADC learning materials listed in the references.｜圖 1：本頁自行繪製的流程圖，依據下方 ADC 教材整理。</figcaption>
+<figcaption>Figure 1. Original process diagram created for this page. The stages are summarized from the ADC learning materials listed in the references.</figcaption>
 </figure>
 </section>
 
@@ -70,50 +64,48 @@ table{font-size:.94em}
 <h2>4. Comparison: The Three ADC Stages</h2>
 <table>
 <tr><th>Stage</th><th>What is processed?</th><th>Main purpose</th><th>Possible issue</th></tr>
-<tr><td>Sampling<br><span class="note">取樣</span></td><td>Time positions of a signal</td><td>Choose when to measure</td><td>Aliasing when the sampling rate is insufficient</td></tr>
-<tr><td>Quantization<br><span class="note">量化</span></td><td>Amplitude of each sample</td><td>Map values to finite levels</td><td>Quantization error</td></tr>
-<tr><td>Encoding<br><span class="note">編碼</span></td><td>Quantized values</td><td>Represent values as bits</td><td>Data size depends on bit depth and format</td></tr>
+<tr><td>Sampling</td><td>Time positions of a signal</td><td>Choose when to measure</td><td>Aliasing when the sampling rate is insufficient</td></tr>
+<tr><td>Quantization</td><td>Amplitude of each sample</td><td>Map values to finite levels</td><td>Quantization error</td></tr>
+<tr><td>Encoding</td><td>Quantized values</td><td>Represent values as bits</td><td>Data size depends on bit depth and format</td></tr>
 </table>
-<p class="note">Source basis: Analog Devices ADC learning materials and ITU-R BT.601.｜資料依據：Analog Devices ADC 教材及 ITU-R BT.601。</p>
+<p class="note">Source basis: Analog Devices ADC learning materials and ITU-R BT.601.</p>
 </section>
 
 <section>
 <h2>5. Real-world Applications</h2>
 <ol>
-<li><strong>Digital audio recording.</strong> A microphone converts sound into an electrical signal. An ADC samples and quantizes the signal so that it can be stored and processed as digital audio. Sampling rate affects the frequency range that can be represented, while bit depth affects the number of available amplitude levels. [2][3]｜<span class="zh">數位錄音：麥克風將聲音轉成電訊號，再由 ADC 取樣與量化，成為可儲存及處理的數位音訊。取樣率影響可表示的頻率範圍，位元深度則影響可用的振幅階級。[2][3]</span></li>
-<li><strong>Digital television.</strong> ITU-R BT.601 specifies studio encoding parameters for digital television, including component sampling and coding. A shared technical standard helps video production and playback equipment exchange signals consistently. [1]｜<span class="zh">數位電視：ITU-R BT.601 規範數位電視的演播室編碼參數，包括分量取樣與編碼。共同的技術標準有助於製作與播放設備一致地交換訊號。[1]</span></li>
+<li><strong>Digital audio recording.</strong> A microphone converts sound into an electrical signal. An ADC samples and quantizes the signal so that it can be stored and processed as digital audio. Sampling rate affects the frequency range that can be represented, while bit depth affects the number of available amplitude levels. [2][3]</li>
+<li><strong>Digital television.</strong> ITU-R BT.601 specifies studio encoding parameters for digital television, including component sampling and coding. A shared technical standard helps video production and playback equipment exchange signals consistently. [1]</li>
 </ol>
 </section>
 
 <section>
 <h2>6. Annotated References</h2>
 <ol>
-<li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television.</strong> International Telecommunication Union (ITU), technical recommendation, 2011. <a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">Official ITU page</a>. Supports the digital television example and standard video component sampling and encoding. Learners should open it to see how real multimedia systems define interoperable signal parameters.｜支持數位電視案例及視訊分量取樣、編碼標準；可了解實際系統如何定義可互通的訊號參數。</li>
-<li><strong>AC and DC Data Acquisition Signal Chains Made Easy.</strong> Analog Devices, technical article, publication date shown on the source page. <a href="https://www.analog.com/en/resources/analog-dialogue/articles/ac-and-dc-data-acquisition-signal-chains-made-easy.html">Read the article</a>. Supports the ADC signal-chain explanation. It is useful for seeing how sampling and conversion fit into a practical data-acquisition system.｜支持 ADC 訊號鏈說明；可了解取樣與轉換如何應用於實際資料擷取系統。</li>
-<li><strong>ADC Basics: Essential ADC Concepts.</strong> Analog Devices, educational technical material. <a href="https://ez.analog.com/cfs-file/__key/articles/8a56fb5ed0454b23996ae2e309e29f31-a-ef8121e1a1bd423fab7335f41be05ee8/2110.ADC-Basics_5F00_-Module-1-_2D00_-Essential-ADC-Concepts.pdf">Open PDF</a>. Supports ADC terminology, resolution, quantization, and conversion concepts. It is a useful introductory reference for reviewing the main stages.｜支持 ADC 名詞、解析度、量化與轉換概念，適合複習主要流程。</li>
-<li><strong>Certain Topics in Telegraph Transmission Theory.</strong> Harry Nyquist, technical journal paper, 1928. DOI: <a href="https://doi.org/10.1109/JRPROC.1928.221463">10.1109/JRPROC.1928.221463</a>. Provides historical theoretical background related to sampling and bandwidth. Learners can consult it to understand the origin of the Nyquist concept.｜提供取樣與頻寬相關理論的歷史背景，可了解 Nyquist 概念的來源。</li>
-<li><strong>Digital Signal Processing.</strong> MIT OpenCourseWare, university course materials, 2005. <a href="https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/">MIT course page</a>. Supports the broader concepts of discrete-time signals and digital processing. It is worth opening for additional lectures and learning materials beyond this short introduction.｜補充離散時間訊號與數位處理概念，可延伸閱讀本頁未深入介紹的內容。</li>
+<li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television.</strong> International Telecommunication Union (ITU), technical recommendation, 2011. <a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">Official ITU page</a>. Supports the digital television example and standard video component sampling and encoding. Learners should open it to see how real multimedia systems define interoperable signal parameters.</li>
+<li><strong>AC and DC Data Acquisition Signal Chains Made Easy.</strong> Analog Devices, technical article, publication date shown on the source page. <a href="https://www.analog.com/en/resources/analog-dialogue/articles/ac-and-dc-data-acquisition-signal-chains-made-easy.html">Read the article</a>. Supports the ADC signal-chain explanation. It is useful for seeing how sampling and conversion fit into a practical data-acquisition system.</li>
+<li><strong>ADC Basics: Essential ADC Concepts.</strong> Analog Devices, educational technical material. <a href="https://ez.analog.com/cfs-file/__key/articles/8a56fb5ed0454b23996ae2e309e29f31-a-ef8121e1a1bd423fab7335f41be05ee8/2110.ADC-Basics_5F00_-Module-1-_2D00_-Essential-ADC-Concepts.pdf">Open PDF</a>. Supports ADC terminology, resolution, quantization, and conversion concepts. It is a useful introductory reference for reviewing the main stages.</li>
+<li><strong>Certain Topics in Telegraph Transmission Theory.</strong> Harry Nyquist, technical journal paper, 1928. DOI: <a href="https://doi.org/10.1109/JRPROC.1928.221463">10.1109/JRPROC.1928.221463</a>. Provides historical theoretical background related to sampling and bandwidth. Learners can consult it to understand the origin of the Nyquist concept.</li>
+<li><strong>Digital Signal Processing.</strong> MIT OpenCourseWare, university course materials, 2005. <a href="https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/">MIT course page</a>. Supports the broader concepts of discrete-time signals and digital processing. It is worth opening for additional lectures and learning materials beyond this short introduction.</li>
 </ol>
 </section>
 
 <section>
 <h2>7. Connections to Other Sections</h2>
 <ul>
-<li><a href="section-2.html">Section 2: Image Resizing and Interpolation</a> explains how pixel values are estimated when an image grid changes. This extends Section 1's introduction to pixels and image resolution.｜第 2 章說明影像網格改變時如何估算像素值，延伸本章的像素與解析度概念。</li>
-<li><a href="section-4.html">Section 4: Frequency-Domain Transformations</a> examines multimedia signals from a frequency perspective. It connects to sampling because sampling rate and signal frequency determine whether the sampled representation can preserve the original signal information.｜第 4 章從頻率角度分析多媒體訊號，與取樣相關，因為取樣率及訊號頻率會影響取樣後能否保留原始資訊。</li>
+<li><a href="section-2.html">Section 2: Image Resizing and Interpolation</a> explains how pixel values are estimated when an image grid changes. This extends Section 1's introduction to pixels and image resolution.</li>
+<li><a href="section-4.html">Section 4: Frequency-Domain Transformations</a> examines multimedia signals from a frequency perspective. It connects to sampling because sampling rate and signal frequency determine whether the sampled representation can preserve the original signal information.</li>
 </ul>
 </section>
 
 <section>
 <h2>8. Learning Reflection</h2>
 <p>I learned that digital representation is not simply converting information into zeros and ones. A system must decide when to sample a signal, how many amplitude levels to use, and how to encode the result. One important limitation is that increasing the sampling rate alone does not guarantee better quality: quantization, filtering, and the original signal bandwidth also matter. I checked the sampling condition against the ADC learning materials and learned that an ideally band-limited signal requires a sampling rate of at least twice its highest frequency. Practical systems also need anti-aliasing filtering. This helped me understand why digital audio and video systems must balance quality, data size, and compatibility.</p>
-<p class="zh">我學到數位表示不只是把資訊轉成 0 和 1，還必須決定取樣時機、振幅階級數量與編碼方式。一項重要限制是：單純提高取樣率不保證品質一定更好，量化、濾波及原始訊號頻寬也很重要。我對照 ADC 教材查證取樣條件，理解理想限頻訊號的取樣率至少要達到最高頻率的兩倍，實際系統也需要抗混疊濾波。這讓我理解數位音訊與視訊系統必須在品質、資料量及相容性之間取得平衡。</p>
 </section>
 
 <section>
 <h2>9. AI and Source Use</h2>
-<p>ChatGPT assisted with outlining, bilingual wording, and HTML formatting. Technical explanations were checked against the Analog Devices learning materials and the ITU-R BT.601 recommendation listed above. The process diagram was created specifically for this page and was not copied from an external image.</p>
-<p class="zh">本頁使用 ChatGPT 協助架構、雙語文字與 HTML 排版；技術說明以文中列出的 Analog Devices 教材及 ITU-R BT.601 查核。流程圖為本頁自行繪製，並非複製外部圖片。</p>
+<p>ChatGPT assisted with outlining, wording, and HTML formatting. Technical explanations were checked against the Analog Devices learning materials and the ITU-R BT.601 recommendation listed above. The process diagram was created specifically for this page and was not copied from an external image.</p>
 </section>
 </main>
 <footer>Introduction to Multimedia Communications · Group 11 · Section 1</footer>
