@@ -316,7 +316,7 @@
             <p>Working on this section helped me see why frequency transforms are so central to image processing: instead of treating every pixel equally, projecting data onto cosine or wavelet bases separates main visual shapes from fine high-frequency noise. At first, I assumed running a DCT or DWT automatically shrinks file size, which is a common misconception. In fact, all three transforms are lossless and invertible, outputting the exact same number of coefficients as input pixels—actual file reduction only happens afterward when quantization zeros out small high-frequency values and entropy coding packs the rest. I also verified in Wallace (1991, <em>Communications of the ACM</em>, pp. 33–34, DOI: <code>10.1145/103085.103089</code>) that the 2D 8×8 DCT is separable, meaning it can be computed as sequential 1D row and column passes to save multiplications.</p>
 
             <h2>AI and Source Use</h2>
-            <p>I used Gemini to help organize the comparison across DFT, DCT, and DWT, polish my English phrasing, and generate the SVG diagram markup. All technical explanations, ISO standards (ISO/IEC 10918-1 and 15444-1), and reference DOIs were checked by 鄧昀珍 (s1140364) directly against the cited papers and SciPy documentation.</p>
+            <p>I used Gemini to help organize the comparison across DFT, DCT, and DWT, polish my English phrasing, and generate the SVG diagram markup. All technical explanations, ISO standards (ISO/IEC 10918-1 and 15444-1), and reference DOIs were checked by 鄧昀珍 (s1140343) directly against the cited papers and SciPy documentation.</p>
 
         </section>
 
