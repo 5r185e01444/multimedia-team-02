@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Section 5 | Color-Space Transformations | Multimedia Learning Website</title>
+<title>Section 5 | Color-Space Transformations</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .zh { color:#53627a; background:#f7f9fc; border-left:3px solid #9bb4d4; padding:.65rem .9rem; margin:.45rem 0 1.2rem; font-size:.94em; }
-  .en { margin-bottom:.35rem; }
-  .small-note { color:#53627a; font-size:.92em; }
-  figure { margin:1rem 0; }
-  figcaption { color:#53627a; font-size:.9em; margin-top:.5rem; }
-  .formula { background:#eef3fa; padding:.1rem .35rem; border-radius:4px; font-family:ui-monospace,monospace; }
-  table { font-size:.95em; }
-  @media(max-width:650px) { table { display:block; overflow-x:auto; } }
+.zh{color:#53627a;background:#f7f9fc;border-left:3px solid #9bb4d4;padding:.6rem .85rem;margin:.35rem 0 1rem;font-size:.94em}
+.note{color:#53627a;font-size:.92em}
+figure{margin:1rem 0}
+figcaption{color:#53627a;font-size:.9em;margin-top:.5rem}
+table{font-size:.94em}
+@media(max-width:650px){table{display:block;overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -25,45 +23,44 @@
 <a href="index.html">Home / 首頁</a>
 <a href="requirements.html">Requirements / 作業要求</a>
 <a href="github-guide.html">GitHub Guide / GitHub 教學</a>
-<a href="resources.html">Resources / 資源庫</a>
-<a href="contributions.html">Contributions / 分工紀錄</a>
+<a href="resources.html">Resource Library / 資源庫</a>
+<a href="contributions.html">Team Contributions / 分工紀錄</a>
 </nav>
 </header>
 <main>
-
 <section>
 <h2>1. Topic and Author</h2>
-<p class="en"><strong>Color-Space Transformations</strong><br>Author: 蕭歆嬡 · Student ID: 1140340 · Section 5</p>
-<p class="zh">色彩空間轉換｜負責人：蕭歆嬡｜學號：1140340。本節說明同一顏色如何在不同數值座標系統中表示，以及轉換的用途。</p>
+<p><strong>Color-Space Transformations</strong><br>Author: 蕭歆嬡 · Student ID: 1140340 · Section 5</p>
+<p class="zh">色彩空間轉換｜負責人：蕭歆嬡｜學號：1140340｜第 5 章。</p>
 <h2>2. Core Concepts</h2>
 <h3>2.1 What Is a Color Space?</h3>
-<p class="en">A color space is a numerical model used to describe colors. The same visual color can be represented by different sets of coordinates in different color spaces. A transformation changes the representation, not necessarily the intended appearance. The best color space depends on the task: displaying an image, selecting objects by color, measuring color differences, or encoding video.</p>
-<p class="zh">色彩空間是以數值模型描述顏色的方法。同一個視覺顏色在不同色彩空間中會有不同座標。轉換通常是改變表示方式，不一定是改變原本想呈現的顏色。適合的色彩空間取決於任務，例如顯示影像、依顏色選取物件、衡量色差或編碼影片。</p>
+<p>A color space is a numerical model for describing colors. A color can be represented by different coordinates in different color spaces. A color-space transformation changes the numerical representation so that the data is more useful for a particular task, such as display, image analysis, or video coding. The transformation should be interpreted together with its color standard, transfer characteristics, and value range; identical-looking channel names do not always mean identical numerical definitions.</p>
+<p class="zh">色彩空間是描述顏色的數值模型。同一顏色可在不同色彩空間中使用不同座標表示。色彩空間轉換會改變數值表示方式，使資料更適合顯示、影像分析或影片編碼等工作。轉換時必須同時確認使用的色彩標準、傳遞特性與數值範圍；通道名稱相似不代表數值定義一定相同。</p>
 <h3>2.2 RGB</h3>
-<p class="en">RGB represents color with three components: red, green, and blue. In an additive display system, these components combine to produce a wide range of colors. RGB is widely used by cameras, displays, and common image files. It is convenient for representing display signals, but the numerical distance between two RGB colors does not correspond consistently to the difference perceived by human vision.</p>
-<p class="zh">RGB 使用紅、綠、藍三個分量表示顏色。在加色顯示系統中，三個分量組合可產生多種顏色。RGB 常用於相機、螢幕與一般影像檔案；但兩組 RGB 數值的距離，並不一定等於人眼感受到的色差。</p>
+<p>RGB represents color with red, green, and blue components. In an additive display system, the three components combine to produce colors. RGB is widely used by cameras, displays, and common image formats. It is convenient for storing and displaying image data, but equal numerical changes in RGB do not correspond consistently to equal differences perceived by human vision. RGB is therefore not ideal for every color-analysis task.</p>
+<p class="zh">RGB 使用紅、綠、藍三個分量表示顏色。在加色顯示系統中，三個分量組合形成不同顏色。RGB 廣泛用於相機、螢幕及常見影像格式，適合影像儲存與顯示；但 RGB 數值相同幅度的變化，不一定對應人眼感受到相同程度的色差，因此不適合所有色彩分析工作。</p>
 <h3>2.3 HSV</h3>
-<p class="en">HSV describes color using <strong>Hue</strong>, <strong>Saturation</strong>, and <strong>Value</strong>. Hue represents the basic color family, saturation describes colorfulness, and value describes brightness in this model. HSV is often convenient for color-based selection because hue and saturation can be adjusted separately. However, HSV is not perceptually uniform, and hue becomes unstable or less meaningful when saturation is very low.</p>
-<p class="zh">HSV 以色相（Hue）、飽和度（Saturation）與明度值（Value）描述顏色。色相表示顏色類別，飽和度表示色彩鮮明程度，Value 表示此模型中的亮度。HSV 方便依顏色範圍選取像素，但它並非感知均勻色彩空間；當飽和度很低時，色相也較不穩定或缺乏意義。</p>
-<h3>2.4 YCbCr</h3>
-<p class="en">YCbCr separates a luma-related component (Y') from two color-difference components (Cb and Cr). It is widely used in digital video and image coding. Separating luma and chroma makes it possible to reduce chroma resolution in some coding systems because human vision is generally more sensitive to fine brightness detail than to equally fine color detail. Chroma subsampling reduces data, but can soften colored edges or remove color detail.</p>
-<p class="zh">YCbCr 將與亮度相關的 Y' 分量，與兩個色差分量 Cb、Cr 分開，常用於數位影片與影像編碼。由於人眼通常比同等精細的色彩細節更敏感於亮度細節，因此部分編碼系統會降低色度解析度。色度次取樣能減少資料量，但可能使彩色邊緣變模糊或損失色彩細節。</p>
+<p>HSV describes color through <strong>Hue</strong>, <strong>Saturation</strong>, and <strong>Value</strong>. Hue represents the color family, saturation describes the degree of colorfulness, and value represents brightness in this model. Separating these components can make color-range selection more intuitive than selecting three RGB channel ranges independently. HSV is commonly used as a practical tool for color-based segmentation. However, HSV is not perceptually uniform, and hue becomes unstable or less meaningful when saturation is close to zero.</p>
+<p class="zh">HSV 以色相（Hue）、飽和度（Saturation）與明度值（Value）描述顏色。色相表示顏色類別，飽和度表示色彩鮮明程度，Value 表示此模型中的明亮程度。將三者分開，有時比直接設定三個 RGB 通道範圍更容易選取顏色，因此常用於顏色分割。不過 HSV 並非感知均勻色彩空間；當飽和度接近零時，色相會變得不穩定或缺乏意義。</p>
+<h3>2.4 Y'CbCr and YCrCb Naming</h3>
+<p>Y'CbCr represents a luma-related component (Y') separately from two color-difference components (Cb and Cr). It is widely used in digital television and video coding. Separating luma and chroma supports techniques such as chroma subsampling, which stores color-difference information at a lower spatial resolution to reduce data. This can reduce file size or bitrate, but may soften colored edges. Be careful with software terminology: OpenCV commonly labels its conversion family <strong>YCrCb</strong> and documents the channel order used by its functions. The order and conversion coefficients must be checked before interpreting or exchanging pixel values.</p>
+<p class="zh">Y'CbCr 將與亮度相關的 Y' 分量，與兩個色差分量 Cb、Cr 分開，常用於數位電視與影片編碼。分開亮度與色度後，可使用色度次取樣，以較低的空間解析度儲存色差資訊，降低資料量或位元率，但可能使彩色邊緣變模糊。需注意軟體命名：OpenCV 常將相關轉換系列標示為 YCrCb，並在函式文件中說明通道順序。解讀或交換像素數值前，必須確認通道順序及轉換係數。</p>
 </section>
 
 <section>
-<h2>3. Student-made Concept Diagram</h2>
+<h2>3. Student-created Concept Diagram</h2>
 <figure>
-<svg viewBox="0 0 900 250" role="img" aria-label="RGB color representation converted to HSV and YCbCr" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
-<defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"/></marker></defs>
+<svg viewBox="0 0 900 250" role="img" aria-label="RGB values can be transformed to HSV or YCbCr representations" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
+<defs><marker id="arrow5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"/></marker></defs>
 <g font-family="sans-serif" text-anchor="middle" fill="#173460">
 <rect x="320" y="15" width="260" height="65" rx="12" fill="#e2ecfb" stroke="#315b91" stroke-width="2"/><text x="450" y="43" font-size="22">RGB image</text><text x="450" y="66" font-size="15">Red · Green · Blue</text>
 <rect x="45" y="160" width="250" height="70" rx="12" fill="#fce9e9" stroke="#a64c4c" stroke-width="2"/><text x="170" y="190" font-size="22">HSV</text><text x="170" y="214" font-size="15">Hue · Saturation · Value</text>
-<rect x="605" y="160" width="250" height="70" rx="12" fill="#e4f3e9" stroke="#28734d" stroke-width="2"/><text x="730" y="190" font-size="22">YCbCr</text><text x="730" y="214" font-size="15">Luma · Chroma</text>
+<rect x="605" y="160" width="250" height="70" rx="12" fill="#e4f3e9" stroke="#28734d" stroke-width="2"/><text x="730" y="190" font-size="22">Y'CbCr</text><text x="730" y="214" font-size="15">Luma · Chroma</text>
 </g>
-<g stroke="#315b91" stroke-width="3" fill="none" marker-end="url(#a5)"><path d="M385 80 L200 153"/><path d="M515 80 L700 153"/></g>
+<g stroke="#315b91" stroke-width="3" fill="none" marker-end="url(#arrow5)"><path d="M385 80 L200 153"/><path d="M515 80 L700 153"/></g>
 <text x="450" y="125" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#536787">Color-space conversion / 色彩空間轉換</text>
 </svg>
-<figcaption>Figure 1. Original conceptual diagram showing two common transformations from RGB.｜圖 1：自行繪製的 RGB 轉換至 HSV 與 YCbCr 概念圖。</figcaption>
+<figcaption>Figure 1. Original conceptual diagram created for this page. It shows two common representations that can be derived from RGB image data.｜圖 1：本頁自行繪製，呈現 RGB 影像資料可轉換成的兩種常見表示法。</figcaption>
 </figure>
 </section>
 
@@ -72,45 +69,50 @@
 <table>
 <tr><th>Color space</th><th>Components</th><th>Common uses</th><th>Important limitation</th></tr>
 <tr><td>RGB</td><td>Red, Green, Blue</td><td>Displays, cameras, image storage</td><td>Not perceptually uniform</td></tr>
-<tr><td>HSV</td><td>Hue, Saturation, Value</td><td>Color selection and segmentation</td><td>Hue is unreliable at low saturation</td></tr>
-<tr><td>YCbCr</td><td>Y', Cb, Cr</td><td>Digital image and video coding</td><td>Must match the correct standard and range</td></tr>
+<tr><td>HSV</td><td>Hue, Saturation, Value</td><td>Color selection and segmentation</td><td>Hue is unreliable at very low saturation</td></tr>
+<tr><td>Y'CbCr</td><td>Luma-related Y', chroma Cb and Cr</td><td>Digital television and video coding</td><td>Must match the correct standard, range, and channel order</td></tr>
 </table>
-<p class="small-note">Source basis: OpenCV color-conversion documentation, W3C CSS Color Module, and ITU-R BT.601.｜資料依據：OpenCV、W3C 與 ITU-R BT.601。</p>
+<p class="note">Source basis: W3C CSS Color Module Level 4, OpenCV color-conversion documentation, and ITU-R BT.601.｜資料依據：W3C CSS Color Module Level 4、OpenCV 色彩轉換文件及 ITU-R BT.601。</p>
 </section>
 
 <section>
 <h2>5. Real-world Applications</h2>
 <ol>
-<li><strong>Digital video coding.</strong> ITU-R BT.601 specifies studio encoding parameters for digital television, including component sampling and coding. Component representations such as luma and color-difference signals support interoperable video workflows.｜<span class="zh">數位影片編碼：ITU-R BT.601 規範數位電視的分量取樣與編碼參數，亮度與色差信號表示有助於不同設備協同處理影片。</span></li>
-<li><strong>Color-based object detection.</strong> OpenCV provides conversions between common image formats and HSV or YCrCb. A program can threshold a selected hue range to create a mask for a colored object. The result can vary with illumination, shadows, camera white balance, and the selected thresholds.｜<span class="zh">依顏色偵測物件：OpenCV 支援轉換至 HSV 或 YCrCb，程式可依色相範圍建立遮罩來選取特定顏色物件；結果仍會受到光源、陰影、相機白平衡與門檻值影響。</span></li>
+<li><strong>Digital television and video coding.</strong> ITU-R BT.601 specifies studio encoding parameters for digital television, including component signal sampling and coding. Luma and color-difference representations support standardized video workflows and allow equipment to exchange signals according to a common specification. [1]｜<span class="zh">數位電視與影片編碼：ITU-R BT.601 規範數位電視演播室編碼參數，包括分量訊號取樣與編碼。亮度與色差表示法支援標準化視訊流程，使設備能依共同規格交換訊號。[1]</span></li>
+<li><strong>Color-based object detection in computer vision.</strong> OpenCV documents conversions between common image formats and HSV or YCrCb. A vision program can transform an image and apply a threshold to selected color components to create a mask for an object. Results still depend on illumination, shadows, camera white balance, and threshold settings. [2]｜<span class="zh">電腦視覺中的顏色物件偵測：OpenCV 文件說明常見影像格式與 HSV、YCrCb 之間的轉換。視覺程式可轉換影像，再對特定色彩分量設定門檻，建立物件遮罩；結果仍會受到光源、陰影、相機白平衡及門檻設定影響。[2]</span></li>
 </ol>
 </section>
 
 <section>
 <h2>6. Annotated References</h2>
 <ol>
-<li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television.</strong> International Telecommunication Union (ITU), Recommendation, 2011. <a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">Official ITU page</a>. Authoritative source for digital television component sampling and encoding.｜數位電視分量取樣與編碼的權威標準。</li>
-<li><strong>Color conversions.</strong> OpenCV Documentation, software technical documentation. <a href="https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html">OpenCV documentation</a>. Gives conversion details and implementation references for RGB, HSV, and YCrCb.｜提供 RGB、HSV、YCrCb 轉換細節與程式實作參考。</li>
-<li><strong>CSS Color Module Level 4.</strong> World Wide Web Consortium (W3C), web technical specification. <a href="https://www.w3.org/TR/css-color-4/">W3C specification</a>. Explains modern color models and color conversion concepts used on the web.｜說明網頁使用的現代色彩模型與轉換概念。</li>
-<li><strong>BT.601 RGB Registry Entry.</strong> International Color Consortium (ICC), color registry. <a href="https://registry.color.org/rgb-registry/bt601">ICC registry</a>. Provides color-encoding information associated with BT.601; useful for understanding that video color definitions depend on standards.｜提供 BT.601 相關色彩編碼資料，提醒使用者色彩定義需對應標準。</li>
-<li><strong>Colorimetry, 4th Edition.</strong> Commission Internationale de l'Éclairage (CIE), technical publication, 2018. <a href="https://cie.co.at/publications/colorimetry-4th-edition">CIE publication page</a>. Provides background on color measurement and color science, useful for deeper understanding of color representation and human vision.｜補充色彩測量、色彩科學與人眼視覺的理論背景。</li>
+<li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television.</strong> International Telecommunication Union (ITU), technical recommendation, 2011. <a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">Official ITU page</a>. Supports the digital television application and standardized component sampling and encoding. Open it to consult the authoritative parameters used in digital television systems.｜支持數位電視案例及分量取樣、編碼規範；可查閱數位電視系統採用的權威參數。</li>
+<li><strong>Color conversions.</strong> OpenCV Documentation, software technical documentation. <a href="https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html">OpenCV documentation</a>. Supports the RGB-to-HSV and RGB-to-YCrCb implementation discussion, including conversion details and channel conventions. It is useful for understanding how color-space transformations are applied in image-processing software.｜支持 RGB 轉 HSV、YCrCb 的程式實作說明，包括轉換細節與通道慣例；可了解影像處理軟體如何執行色彩轉換。</li>
+<li><strong>CSS Color Module Level 4.</strong> World Wide Web Consortium (W3C), web technical specification, current specification. <a href="https://www.w3.org/TR/css-color-4/">W3C specification</a>. Supports the general explanation of color spaces and modern color representations used on the web. Open it to compare how a web standard defines color models and conversions.｜支持色彩空間及網頁現代色彩表示法的說明；可比較網頁標準如何定義色彩模型與轉換。</li>
+<li><strong>BT.601 RGB Registry Entry.</strong> International Color Consortium (ICC), color registry entry. <a href="https://registry.color.org/rgb-registry/bt601">ICC registry</a>. Provides supplementary information about a BT.601-related RGB encoding entry. Use it as a supporting registry reference, while consulting the ITU recommendation for the authoritative video standard.｜補充 BT.601 相關 RGB 編碼登錄資料；應以 ITU 建議書作為視訊標準的主要權威來源。</li>
+<li><strong>Colorimetry, 4th Edition.</strong> Commission Internationale de l'Éclairage (CIE), technical publication, 2018. <a href="https://cie.co.at/publications/colorimetry-4th-edition">CIE publication page</a>. Supports the broader background of color measurement and color science. It is worth consulting for a deeper explanation of how numerical color descriptions relate to visual perception.｜支持色彩測量與色彩科學的背景；適合深入了解數值色彩描述與視覺感知之間的關係。</li>
 </ol>
 </section>
 
 <section>
 <h2>7. Connections to Other Sections</h2>
 <ul>
-<li><a href="section-1.html">Section 1: Digital Multimedia Representation</a> explains how images are stored as pixels and bits. This section builds on that foundation by showing how pixel color values can be represented in different coordinate systems.｜第 1 章說明影像如何以像素與位元儲存；本章延伸介紹像素色彩值的不同座標表示法。</li>
-<li><a href="section-4.html">Section 4: Frequency-Domain Transformations</a> studies signals from a frequency perspective, while color-space transformation changes the coordinate representation of pixel channels. Both are useful ways to represent and process multimedia data.｜第 4 章從頻率角度分析訊號；本章改變像素通道的座標表示，兩者都是多媒體資料處理方式。</li>
+<li><a href="section-2.html">Section 2: Image Resizing and Interpolation</a> explains how pixel values are estimated when an image is resized. This connects to color-space transformations because interpolation may be performed on color-channel values, and the chosen representation can affect how those values are processed.｜第 2 章說明影像縮放時如何估算像素值；這與色彩空間轉換相關，因為內插可能作用於色彩通道數值，而所選表示法會影響處理方式。</li>
+<li><a href="section-4.html">Section 4: Frequency-Domain Transformations</a> explains how image or signal information can be analyzed in the frequency domain. This complements color-space transformations, which reorganize pixel information by color components rather than by spatial frequency.｜第 4 章說明如何在頻域分析影像或訊號資訊；這與依色彩分量重新表示像素資訊的色彩空間轉換互補。</li>
 </ul>
-<h2>8. Learning Reflection</h2>
-<p class="en">I learned that a color space is a coordinate system for describing color, and no single model is best for every task. RGB is convenient for displays, HSV is useful for selecting colors, and YCbCr is common in video coding because it separates luma and chroma. I also learned that conversion must use the correct standard and value range. OpenCV and ITU documentation helped me verify that these are defined technical transformations rather than interchangeable labels.</p>
-<p class="zh">我學到色彩空間是描述顏色的座標系統，沒有一種模型適合所有工作。RGB 適合顯示，HSV 方便選取顏色，YCbCr 則常用於影片編碼，因為它分開表示亮度與色度。轉換時也必須使用正確標準與數值範圍。OpenCV 與 ITU 文件讓我確認這些是有明確定義的技術轉換，不能只把名稱互換。</p>
-<h2>9. AI and Source Use</h2>
-<p class="en">ChatGPT assisted with outlining, bilingual wording, and HTML formatting. Technical explanations were checked against W3C, ITU, OpenCV, and ICC documentation. Figure 1 was created for this report and is not copied from an external image.</p>
-<p class="zh">本頁使用 ChatGPT 協助架構、雙語文字與 HTML 排版；技術說明以 W3C、ITU、OpenCV 與 ICC 文件查核。圖 1 為本報告自行繪製，並非複製外部圖片。</p>
 </section>
 
+<section>
+<h2>8. Learning Reflection</h2>
+<p>I learned that a color space is a coordinate system for describing color, and no single model is best for every task. RGB is convenient for displays and image storage, HSV can make color-range selection easier, and Y'CbCr is important in digital video because it separates luma-related and chroma information. One limitation is that a color-space name alone does not fully define the conversion: the standard, channel order, and numerical range also matter. I checked the video-coding discussion against ITU-R BT.601 and the software terminology against OpenCV documentation. This helped me understand why developers must verify conversion settings before comparing or exchanging pixel values.</p>
+<p class="zh">我學到色彩空間是描述顏色的座標系統，沒有單一模型適合所有工作。RGB 方便顯示與儲存，HSV 有助於選取顏色範圍，而 Y'CbCr 因分開表示亮度相關資訊與色度資訊，在數位影片中很重要。一項限制是，只有色彩空間名稱並不足以完整定義轉換，還必須確認標準、通道順序及數值範圍。我以 ITU-R BT.601 查核影片編碼說明，並以 OpenCV 文件確認軟體命名。這讓我理解開發者在比較或交換像素數值前，必須先確認轉換設定。</p>
+</section>
+
+<section>
+<h2>9. AI and Source Use</h2>
+<p>ChatGPT assisted with outlining, bilingual wording, and HTML formatting. Technical explanations were checked against the W3C, ITU, OpenCV, ICC, and CIE materials listed above. The concept diagram was created specifically for this page and was not copied from an external image.</p>
+<p class="zh">本頁使用 ChatGPT 協助架構、雙語文字與 HTML 排版；技術說明以文中列出的 W3C、ITU、OpenCV、ICC 與 CIE 資料查核。概念圖為本頁自行繪製，並非複製外部圖片。</p>
+</section>
 </main>
 <footer>Introduction to Multimedia Communications · Group 11 · Section 5</footer>
 </body>
