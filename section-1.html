@@ -31,8 +31,10 @@ table{font-size:.94em}
 </header>
 <main>
 <section>
-<h2>1. Topic and Author</h2>
-<p><strong>Digital Multimedia Representation</strong><br>Author: Student 1140340 · Section 1</p>
+<h2>1. Chapter Information</h2>
+<p><strong>Topic:</strong> Digital Multimedia Representation</p>
+<p><strong>Name:</strong> 蕭歆嬡HSIN-AI, HSIAO</p>
+<p><strong>Student ID:</strong> 1140340</p>
 <h2>2. Core Concepts</h2>
 <h3>2.1 From Analog Signals to Digital Data</h3>
 <p>Real-world information such as sound, light, and temperature is often continuous. Computers store and process information as discrete binary data. Analog-to-digital conversion (ADC) commonly involves three stages: <strong>sampling, quantization, and encoding</strong>. Sampling measures a signal at selected time intervals. It changes a continuous-time signal into a sequence of samples. If the sampling rate is too low for the signal bandwidth, aliasing may occur, causing different frequency components to appear indistinguishable in the sampled signal.</p>
@@ -43,6 +45,16 @@ table{font-size:.94em}
 </section>
 
 <section>
+
+<h3>2.4 Sampling Rate and the Nyquist Principle in Practice</h3>
+<p>The sampling rate is the number of samples collected per second, measured in samples per second or hertz. The sampling interval is the time between two neighboring samples, so a higher sampling rate means a shorter interval. For example, a sampling rate of 48 kHz takes 48,000 samples each second. Under the ideal Nyquist condition, this rate can represent frequencies below 24 kHz. In a real recording system, the usable frequency range is also affected by the anti-aliasing filter and the characteristics of the microphone and converter. The sampling rate should therefore be selected according to the signal bandwidth rather than increased without a purpose.</p>
+<h3>2.5 Quantization Error and Bit Depth</h3>
+<p>Quantization introduces a difference between the original sample amplitude and the nearest available quantization level. This difference is called quantization error. If the quantizer uses equally spaced levels and the signal stays within its allowed range, the error is commonly limited to approximately half of one quantization step in either direction. With n bits, the number of possible levels is 2<sup>n</sup>: an 8-bit sample has 256 levels, while a 16-bit sample has 65,536 levels. More levels allow smaller amplitude steps and can represent subtle changes more accurately. However, the actual quality also depends on signal level, noise, clipping, and the design of the converter.</p>
+<h3>2.6 Pulse-Code Modulation and Data Size</h3>
+<p>Pulse-code modulation (PCM) is a common way to store sampled audio. In a basic PCM system, each sample is quantized and represented by a binary code. For uncompressed audio, the approximate data rate can be calculated as sampling rate × bit depth × number of channels. For example, stereo audio sampled at 48 kHz with 16 bits per sample requires 48,000 × 16 × 2 = 1,536,000 bits per second, or about 1.536 Mbit/s, before file headers and other overhead. This calculation shows why sampling rate, bit depth, and channel count all affect storage and transmission requirements.</p>
+<h3>2.7 Image Resolution, Color Depth, and Storage</h3>
+<p>The same representation principles apply to digital images. A 1920 × 1080 image contains 2,073,600 pixels. If it is stored as 8-bit grayscale, the uncompressed pixel data requires about 2,073,600 bytes. If each pixel uses 24-bit RGB (8 bits for red, green, and blue), the pixel data requires about 6,220,800 bytes, or roughly 6.22 MB using decimal units. Actual file sizes may be smaller or larger because image formats can use compression, metadata, and different color models. Resolution determines how many spatial samples are stored, while bit depth determines how many numerical values each channel can represent.</p>
+
 <h2>3. Student-created Process Diagram</h2>
 <figure>
 <svg viewBox="0 0 900 175" role="img" aria-label="Analog-to-digital conversion process" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">

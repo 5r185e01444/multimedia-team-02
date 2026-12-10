@@ -31,8 +31,10 @@ table{font-size:.94em}
 </header>
 <main>
 <section>
-<h2>1. Topic and Author</h2>
-<p><strong>Color-Space Transformations</strong><br>Author: Student 1140340 · Section 5</p>
+<h2>1. Chapter Information</h2>
+<p><strong>Topic:</strong> Color-Space Transformations</p>
+<p><strong>Name:</strong> 蕭歆嬡HSIN-AI, HSIAO</p>
+<p><strong>Student ID:</strong> 1140340</p>
 <h2>2. Core Concepts</h2>
 <h3>2.1 What Is a Color Space?</h3>
 <p>A color space is a numerical model for describing colors. A color can be represented by different coordinates in different color spaces. A color-space transformation changes the numerical representation so that the data is more useful for a particular task, such as display, image analysis, or video coding. The transformation should be interpreted together with its color standard, transfer characteristics, and value range; identical-looking channel names do not always mean identical numerical definitions.</p>
@@ -45,6 +47,18 @@ table{font-size:.94em}
 </section>
 
 <section>
+
+<h3>2.5 RGB Values and Their Meaning</h3>
+<p>In an 8-bit-per-channel RGB image, each channel commonly ranges from 0 to 255. For example, (255, 0, 0) represents red, (0, 0, 0) black, and (255, 255, 255) white in the additive model. However, RGB numbers do not define a universal color by themselves. A color standard or profile, such as sRGB, is needed to interpret the values consistently across devices.</p>
+<h3>2.6 Understanding RGB-to-HSV Conversion</h3>
+<p>RGB-to-HSV conversion reorganizes color into hue, saturation, and value. In the common HSV model, conversion compares the maximum and minimum normalized RGB components. The difference helps determine saturation, while the channel with the maximum value helps determine hue. If all three RGB components are equal, the color is gray and hue is undefined. HSV is useful for selecting color ranges, but it is not perceptually uniform, and hue can become unstable when saturation is very low.</p>
+<h3>2.7 Luma, Chroma, and Y'CbCr</h3>
+<p>Y'CbCr separates a luma-related component, Y', from two color-difference components, Cb and Cr. The prime mark indicates that Y' is derived from nonlinear, gamma-encoded color components rather than directly representing physical luminance. Conversion coefficients and numerical ranges depend on the applicable video standard. A mismatch in coefficients, full versus studio range, or channel order can cause incorrect brightness or color, so these details must be checked when exchanging video data.</p>
+<h3>2.8 Chroma Subsampling: 4:4:4, 4:2:2, and 4:2:0</h3>
+<p>Video systems can reduce data by storing chroma at a lower spatial resolution than luma. In 4:4:4, chroma is retained at the same sampling density as luma. In 4:2:2, horizontal chroma sampling is halved. In common 4:2:0 formats, chroma is reduced in both horizontal and vertical directions. This saves bitrate and storage, but may soften saturated color edges. It is a trade-off between compression efficiency and color detail.</p>
+<h3>2.9 Choosing a Color Space for a Task</h3>
+<p>RGB is convenient for display and ordinary image storage; HSV can simplify color-range selection in image analysis; and Y'CbCr is useful in video coding because it separates luma-related and chroma information. Before converting, a workflow should identify the input standard, channel order, value range, and intended output. A transformation changes the coordinates used to describe a color; it does not create new visual information by itself.</p>
+
 <h2>3. Student-created Concept Diagram</h2>
 <figure>
 <svg viewBox="0 0 900 250" role="img" aria-label="RGB values can be transformed to HSV or YCbCr representations" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
