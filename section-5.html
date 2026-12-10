@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Section 5 | Color-Space Transformations</title>
-<link rel="stylesheet" href="style.css">
+<link href="style.css" rel="stylesheet"/>
 <style>
 .note{color:#53627a;font-size:.92em}
 figure{margin:1rem 0}
@@ -29,13 +30,11 @@ table{font-size:.94em}
 <a href="contributions.html">Team Contributions</a>
 </nav>
 </header>
-<main>
-<section>
-<h2>1. Chapter Information</h2>
+<main><section><h2>1. Chapter Information</h2>
 <p><strong>Topic:</strong> Color-Space Transformations</p>
 <p><strong>Name:</strong> 蕭歆嬡HSIN-AI, HSIAO</p>
 <p><strong>Student ID:</strong> 1140340</p>
-<h2>2. Core Concepts</h2>
+</section><section><h2>2. Core Concepts</h2>
 <h3>2.1 What Is a Color Space?</h3>
 <p>A color space is a numerical model for describing colors. A color can be represented by different coordinates in different color spaces. A color-space transformation changes the numerical representation so that the data is more useful for a particular task, such as display, image analysis, or video coding. The transformation should be interpreted together with its color standard, transfer characteristics, and value range; identical-looking channel names do not always mean identical numerical definitions.</p>
 <h3>2.2 RGB</h3>
@@ -44,9 +43,6 @@ table{font-size:.94em}
 <p>HSV describes color through <strong>Hue</strong>, <strong>Saturation</strong>, and <strong>Value</strong>. Hue represents the color family, saturation describes the degree of colorfulness, and value represents brightness in this model. Separating these components can make color-range selection more intuitive than selecting three RGB channel ranges independently. HSV is commonly used as a practical tool for color-based segmentation. However, HSV is not perceptually uniform, and hue becomes unstable or less meaningful when saturation is close to zero.</p>
 <h3>2.4 Y'CbCr and YCrCb Naming</h3>
 <p>Y'CbCr represents a luma-related component (Y') separately from two color-difference components (Cb and Cr). It is widely used in digital television and video coding. Separating luma and chroma supports techniques such as chroma subsampling, which stores color-difference information at a lower spatial resolution to reduce data. This can reduce file size or bitrate, but may soften colored edges. Be careful with software terminology: OpenCV commonly labels its conversion family <strong>YCrCb</strong> and documents the channel order used by its functions. The order and conversion coefficients must be checked before interpreting or exchanging pixel values.</p>
-</section>
-
-<section>
 
 <h3>2.5 RGB Values and Their Meaning</h3>
 <p>In an 8-bit-per-channel RGB image, each channel commonly ranges from 0 to 255. For example, (255, 0, 0) represents red, (0, 0, 0) black, and (255, 255, 255) white in the additive model. However, RGB numbers do not define a universal color by themselves. A color standard or profile, such as sRGB, is needed to interpret the values consistently across devices.</p>
@@ -58,25 +54,22 @@ table{font-size:.94em}
 <p>Video systems can reduce data by storing chroma at a lower spatial resolution than luma. In 4:4:4, chroma is retained at the same sampling density as luma. In 4:2:2, horizontal chroma sampling is halved. In common 4:2:0 formats, chroma is reduced in both horizontal and vertical directions. This saves bitrate and storage, but may soften saturated color edges. It is a trade-off between compression efficiency and color detail.</p>
 <h3>2.9 Choosing a Color Space for a Task</h3>
 <p>RGB is convenient for display and ordinary image storage; HSV can simplify color-range selection in image analysis; and Y'CbCr is useful in video coding because it separates luma-related and chroma information. Before converting, a workflow should identify the input standard, channel order, value range, and intended output. A transformation changes the coordinates used to describe a color; it does not create new visual information by itself.</p>
-
-<h2>3. Student-created Concept Diagram</h2>
+</section><section><h2>3. Student-created Concept Diagram</h2>
 <figure>
-<svg viewBox="0 0 900 250" role="img" aria-label="RGB values can be transformed to HSV or YCbCr representations" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px">
-<defs><marker id="arrow5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"/></marker></defs>
-<g font-family="sans-serif" text-anchor="middle" fill="#173460">
-<rect x="320" y="15" width="260" height="65" rx="12" fill="#e2ecfb" stroke="#315b91" stroke-width="2"/><text x="450" y="43" font-size="22">RGB image</text><text x="450" y="66" font-size="15">Red · Green · Blue</text>
-<rect x="45" y="160" width="250" height="70" rx="12" fill="#fce9e9" stroke="#a64c4c" stroke-width="2"/><text x="170" y="190" font-size="22">HSV</text><text x="170" y="214" font-size="15">Hue · Saturation · Value</text>
-<rect x="605" y="160" width="250" height="70" rx="12" fill="#e4f3e9" stroke="#28734d" stroke-width="2"/><text x="730" y="190" font-size="22">Y'CbCr</text><text x="730" y="214" font-size="15">Luma · Chroma</text>
+<svg aria-label="RGB values can be transformed to HSV or YCbCr representations" role="img" style="width:100%;height:auto;background:#f7f9fc;border-radius:10px" viewbox="0 0 900 250">
+<defs><marker id="arrow5" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L0,6 L9,3 z" fill="#315b91"></path></marker></defs>
+<g fill="#173460" font-family="sans-serif" text-anchor="middle">
+<rect fill="#e2ecfb" height="65" rx="12" stroke="#315b91" stroke-width="2" width="260" x="320" y="15"></rect><text font-size="22" x="450" y="43">RGB image</text><text font-size="15" x="450" y="66">Red · Green · Blue</text>
+<rect fill="#fce9e9" height="70" rx="12" stroke="#a64c4c" stroke-width="2" width="250" x="45" y="160"></rect><text font-size="22" x="170" y="190">HSV</text><text font-size="15" x="170" y="214">Hue · Saturation · Value</text>
+<rect fill="#e4f3e9" height="70" rx="12" stroke="#28734d" stroke-width="2" width="250" x="605" y="160"></rect><text font-size="22" x="730" y="190">Y'CbCr</text><text font-size="15" x="730" y="214">Luma · Chroma</text>
 </g>
-<g stroke="#315b91" stroke-width="3" fill="none" marker-end="url(#arrow5)"><path d="M385 80 L200 153"/><path d="M515 80 L700 153"/></g>
-<text x="450" y="125" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#536787">Color-space conversion</text>
+<g fill="none" marker-end="url(#arrow5)" stroke="#315b91" stroke-width="3"><path d="M385 80 L200 153"></path><path d="M515 80 L700 153"></path></g>
+<text fill="#536787" font-family="sans-serif" font-size="16" text-anchor="middle" x="450" y="125">Color-space conversion</text>
 </svg>
 <figcaption>Figure 1. Original conceptual diagram created for this page. It shows two common representations that can be derived from RGB image data.</figcaption>
 </figure>
-</section>
 
-<section>
-<h2>4. Comparison of Common Color Spaces</h2>
+</section><section><h2>4. Comparison of Common Color Spaces</h2>
 <table>
 <tr><th>Color space</th><th>Components</th><th>Common uses</th><th>Important limitation</th></tr>
 <tr><td>RGB</td><td>Red, Green, Blue</td><td>Displays, cameras, image storage</td><td>Not perceptually uniform</td></tr>
@@ -84,18 +77,14 @@ table{font-size:.94em}
 <tr><td>Y'CbCr</td><td>Luma-related Y', chroma Cb and Cr</td><td>Digital television and video coding</td><td>Must match the correct standard, range, and channel order</td></tr>
 </table>
 <p class="note">Source basis: W3C CSS Color Module Level 4, OpenCV color-conversion documentation, and ITU-R BT.601.</p>
-</section>
 
-<section>
-<h2>5. Real-world Applications</h2>
+</section><section><h2>5. Real-world Applications</h2>
 <ol>
 <li><strong>Digital television and video coding.</strong> ITU-R BT.601 specifies studio encoding parameters for digital television, including component signal sampling and coding. Luma and color-difference representations support standardized video workflows and allow equipment to exchange signals according to a common specification. [1]</li>
 <li><strong>Color-based object detection in computer vision.</strong> OpenCV documents conversions between common image formats and HSV or YCrCb. A vision program can transform an image and apply a threshold to selected color components to create a mask for an object. Results still depend on illumination, shadows, camera white balance, and threshold settings. [2]</li>
 </ol>
-</section>
 
-<section>
-<h2>6. Annotated References</h2>
+</section><section><h2>6. Annotated References</h2>
 <ol>
 <li><strong>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television.</strong> International Telecommunication Union (ITU), technical recommendation, 2011. <a href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en">Official ITU page</a>. Supports the digital television application and standardized component sampling and encoding. Open it to consult the authoritative parameters used in digital television systems.</li>
 <li><strong>Color conversions.</strong> OpenCV Documentation, software technical documentation. <a href="https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html">OpenCV documentation</a>. Supports the RGB-to-HSV and RGB-to-YCrCb implementation discussion, including conversion details and channel conventions. It is useful for understanding how color-space transformations are applied in image-processing software.</li>
@@ -103,26 +92,19 @@ table{font-size:.94em}
 <li><strong>BT.601 RGB Registry Entry.</strong> International Color Consortium (ICC), color registry entry. <a href="https://registry.color.org/rgb-registry/bt601">ICC registry</a>. Provides supplementary information about a BT.601-related RGB encoding entry. Use it as a supporting registry reference, while consulting the ITU recommendation for the authoritative video standard.</li>
 <li><strong>Colorimetry, 4th Edition.</strong> Commission Internationale de l'Éclairage (CIE), technical publication, 2018. <a href="https://cie.co.at/publications/colorimetry-4th-edition">CIE publication page</a>. Supports the broader background of color measurement and color science. It is worth consulting for a deeper explanation of how numerical color descriptions relate to visual perception.</li>
 </ol>
-</section>
 
-<section>
-<h2>7. Connections to Other Sections</h2>
+</section><section><h2>7. Connections to Other Sections</h2>
 <ul>
 <li><a href="section-2.html">Section 2: Image Resizing and Interpolation</a> explains how pixel values are estimated when an image is resized. This connects to color-space transformations because interpolation may be performed on color-channel values, and the chosen representation can affect how those values are processed.</li>
 <li><a href="section-4.html">Section 4: Frequency-Domain Transformations</a> explains how image or signal information can be analyzed in the frequency domain. This complements color-space transformations, which reorganize pixel information by color components rather than by spatial frequency.</li>
 </ul>
-</section>
 
-<section>
-<h2>8. Learning Reflection</h2>
+</section><section><h2>8. Learning Reflection</h2>
 <p>I learned that a color space is a coordinate system for describing color, and no single model is best for every task. RGB is convenient for displays and image storage, HSV can make color-range selection easier, and Y'CbCr is important in digital video because it separates luma-related and chroma information. One limitation is that a color-space name alone does not fully define the conversion: the standard, channel order, and numerical range also matter. I checked the video-coding discussion against ITU-R BT.601 and the software terminology against OpenCV documentation. This helped me understand why developers must verify conversion settings before comparing or exchanging pixel values.</p>
-</section>
 
-<section>
-<h2>9. AI and Source Use</h2>
+</section><section><h2>9. AI and Source Use</h2>
 <p>ChatGPT assisted with outlining, wording, and HTML formatting. Technical explanations were checked against the W3C, ITU, OpenCV, ICC, and CIE materials listed above. The concept diagram was created specifically for this page and was not copied from an external image.</p>
-</section>
-</main>
+</section></main>
 <footer>Introduction to Multimedia Communications · Group 11 · Section 5</footer>
 </body>
 </html>
